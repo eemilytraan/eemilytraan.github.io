@@ -622,18 +622,19 @@ a:hover, a:focus {
 }
 
 .margin {
-  margin-left: 50px;
-  margin-right: 50px;
-  margin-top: 50px;
-  margin-bottom: 80px;
+  max-width: 1120px;   /* keeps content from stretching too wide */
+  width: 100%;         /* let it fill horizontally */
+  margin: 50px auto 80px;
+  padding: 0 50px;     /* consistent left/right spacing */
 }
+
 
 .blue-background {
   background: #fff;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  /* remove align-items: center so content can stretch full width */
 }
 
 .white-background {
