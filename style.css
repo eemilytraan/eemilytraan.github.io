@@ -736,3 +736,117 @@ p {
   text-align: center;
 }
 
+
+
+
+
+
+
+
+/* ===== ABOUT HERO (match home hero look) ===== */
+.about-hero {
+  background: #141414;                /* same as .main */
+}
+
+.about-hero__container {
+  display: grid;
+  grid-template-columns: 340px 1fr;   /* image | content */
+  align-items: center;
+  gap: 48px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 80px 50px;                 /* same rhythm as home */
+}
+
+/* circular photo with dark outline */
+.about-hero__photo-wrap {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #141414;          /* subtle ring on dark bg */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  background: #fff;
+}
+
+.about-hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* right-side heading styles to mimic home hero */
+.about-hero__kicker {
+  font-size: 4rem;                    /* like your home h1 */
+  line-height: 1;
+  color: #fff;
+  margin: 0 0 6px;
+}
+
+.about-hero__title {
+  font-size: 3rem;                    /* like your home h2 */
+  font-family: 'Lexend Tera', sans-serif;
+  background-image: linear-gradient(to top, #E77500 0%, #fff 100%);
+  -webkit-background-clip: text;
+  -moz-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -moz-text-fill-color: transparent;
+  letter-spacing: 0.2rem;
+  margin: 0 0 20px;
+}
+
+/* skills card (grey rounded rectangle) */
+.skills-box {
+  background: #1f1f1f;               /* grey on dark */
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  padding: 18px 20px;
+  max-width: 720px;
+}
+
+/* pill chips in a neat grid */
+.skills-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;                     /* even spacing */
+}
+
+.skills-chips li {
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  color: #e9e9e9;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* responsive: stack like your home hero on small screens */
+@media screen and (max-width: 900px) {
+  .about-hero__container {
+    grid-template-columns: 1fr;
+    padding: 60px 24px;
+    gap: 28px;
+  }
+  .about-hero__photo-wrap {
+    width: 240px;
+    height: 240px;
+    margin: 0 auto;
+  }
+  .about-hero__kicker { font-size: 3rem; }
+  .about-hero__title  { font-size: 2.4rem; letter-spacing: 0.12rem; }
+  .skills-box         { margin: 0 auto; }
+}
+
+.about-hero__description {
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 6px 0 18px;
+  font-family: 'Kumbh Sans', sans-serif; /* same as your home text */
+}
