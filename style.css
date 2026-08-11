@@ -850,3 +850,17 @@ p {
   margin: 6px 0 18px;
   font-family: 'Kumbh Sans', sans-serif; /* same as your home text */
 }
+
+/* resume / transcript page */
+.document-section {
+  margin-top: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.document-embed {
+  width: 100%;
+  height: 90vh;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  background: #fff;
+}
