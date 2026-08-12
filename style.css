@@ -125,111 +125,101 @@
 }
 
 
-
-
-
-
-
-
 /* MOBILE RESPONSIVE media query */
 @media screen and (max-width: 960px) {
   .navbar__container {
-      display: flex;
-      justify-content: space-between;
-      height: 80px;
-      z-index: 1;
-      width: 100%;
-      max-width: 1300px;
-      padding: 0;
+    display: flex;
+    justify-content: space-between;
+    height: 80px;
+    z-index: 1;
+    width: 100%;
+    max-width: 1300px;
+    padding: 0;
   }
-  .navbar__menu {
-      display: grid;
-      grid-template-columns: auto;
-      margin: 0;
-      width: 100%;
-      position: absolute;
-      /* annimation of the hamburger is at the top */
-      top: -1000px;
-      opacity: 0;
-      transform: all 0.5s ease;
-      height: 50vh;
-      /* able to click on icon to trigger */
-      z-index: -1;
-      background: #131313
-  }
-  /* javascript to trigger this */
-  .navbar__menu.active {
-      /* background: #131313; */
-      /* show entire active menu */
-      top: 100%;
-      opacity: 1;
-      z-index: 99;
-      transition: all 0.5s ease;
-      height: 50vh;
-      font-size: 1.6rem;
-  }
-  #navbar__logo {
-      padding-left: 25px;
-  }
-  /* targeting the actual bars */
-  .navbar__toggle .bar {
-      width: 25px;
-      height: 3px;
-      margin: 5px auto;
-      transition: all 0.3s ease-in-out;
-      background-color: #fff;
-  }
-  .navbar__item {
-      width: 100%;
-  }
-  .navbar__links {
-      text-align: center;
-      padding: 2rem;
-      width: 100%;
-      display: table;
-  }
-  /* add bars */
-  #mobile-menu {
-      position: absolute;
-      top: 20%;
-      right: 5%;
-      transform: translate(5%, 20%);
-  }
-  .navbar__btn {
-      padding-bottom: 2rem;
-  }
-  .button {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      margin: 0;
-  }
-  /* toggle */
-  .navbar__toggle .bar {
-      display: block;
-      cursor: pointer;
-  }
-
-  /* animation for the hamburger for JS */
-  #moble-menu.is-active .bar:nth-child(2) {
-      opacity: 0;
-  }
-  /* 1st bar annimation */
-  #moble-menu.is-active .bar:nth-child(1) {
-      transform: translate(8px) rotates(45deg);
-  }
-  /* 3st bar annimation */
-  #moble-menu.is-active .bar:nth-child(3) {
-      transform: translate(-8px) rotates(-45deg);
-  }
-
+.navbar__menu {
+  display: grid;
+  grid-template-columns: auto;
+  margin: 0;
+  width: 100%;
+  position: absolute;
+  /* annimation of the hamburger is at the top */
+  top: -1000px;
+  opacity: 0;
+  transform: all 0.5s ease;
+  height: 50vh;
+  /* able to click on icon to trigger */
+  z-index: -1;
+  background: #131313
+}
+/* javascript to trigger this */
+.navbar__menu.active {
+  /* background: #131313; */
+  /* show entire active menu */
+  top: 100%;
+  opacity: 1;
+  z-index: 99;
+  transition: all 0.5s ease;
+  height: 50vh;
+  font-size: 1.6rem;
+}
+#navbar__logo {
+  padding-left: 25px;
+}
+/* targeting the actual bars */
+.navbar__toggle .bar {
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  transition: all 0.3s ease-in-out;
+  background-color: #fff;
+}
+.navbar__item {
+  width: 100%;
+}
+.navbar__links {
+  text-align: center;
+  padding: 2rem;
+  width: 100%;
+  display: table;
+}
+/* add bars */
+#mobile-menu {
+  position: absolute;
+  top: 20%;
+  right: 5%;
+  transform: translate(5%, 20%);
+}
+.navbar__btn {
+  padding-bottom: 2rem;
+}
+.button {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  margin: 0;
+}
+/* toggle */
+.navbar__toggle .bar {
+  display: block;
+  cursor: pointer;
 }
 
+/* animation for the hamburger for JS */
+#moble-menu.is-active .bar:nth-child(2) {
+  opacity: 0;
+}
+/* 1st bar annimation */
+#moble-menu.is-active .bar:nth-child(1) {
+  transform: translate(8px) rotates(45deg);
+}
+/* 3st bar annimation */
+#moble-menu.is-active .bar:nth-child(3) {
+  transform: translate(-8px) rotates(-45deg);
+}
 
-
-
+}
 
 
 /* hero section */
@@ -268,7 +258,7 @@
 
 .main__content h2 {
   font-size: 3rem;
-  font-family: 'Lexend Tera', sans-serif; ;
+  font-family: 'Lexend Tera', sans-serif;
   background-color: #fff;
   background-image: linear-gradient(to top, #E77500 0%, #fff 100%);
   background-size: 100%;
@@ -287,7 +277,7 @@
 
 .main__btn {
   font-size: 1rem;
-  background-image: linear-gradient(to top, #fff 0%, #b0b29a 100%);;
+  background-image: linear-gradient(to top, #fff 0%, #b0b29a 100%);
   padding: 14px 32px;
   border: none;
   border-radius: 4px;
@@ -346,45 +336,45 @@
 /* Mobile Responsive for Tablets (max-width: 768px) */
 @media screen and (max-width: 768px) {
   .main__container {
-      display: grid;
-      grid-template-columns: 1fr; /* Single column layout */
-      align-items: center; /* Center content vertically */
-      justify-content: center; /* Center content horizontally */
-      width: 100%;
-      margin: 0 auto;
-      height: auto; /* Adjust height to fit content */
-      padding: 50px; /* Add padding for spacing */
+    display: grid;
+    grid-template-columns: 1fr; /* Single column layout */
+    align-items: center; /* Center content vertically */
+    justify-content: center; /* Center content horizontally */
+    width: 100%;
+    margin: 0 auto;
+    height: auto; /* Adjust height to fit content */
+    padding: 50px; /* Add padding for spacing */
   }
 
-  .main__img--container {
-      margin-bottom: 1rem; /* Add spacing below image */
-      justify-content: center; /* center image */
-  }
+.main__img--container {
+  margin-bottom: 1rem; /* Add spacing below image */
+  justify-content: center; /* center image */
+}
 
-  .main__content {
-      text-align: center; /* Center text */
-      margin-bottom: 4rem; /* Add spacing below */
-  }
+.main__content {
+  text-align: center; /* Center text */
+  margin-bottom: 4rem; /* Add spacing below */
+}
 
-  .main__content h1 {
-      font-size: 2.5rem;
-      margin-top: 2rem;
-  }
+.main__content h1 {
+  font-size: 2.5rem;
+  margin-top: 2rem;
+}
 
-  .main__content h2 {
-      font-size: 3rem;
-  }
+.main__content h2 {
+  font-size: 3rem;
+}
 
-  .main__content p {
-      font-size: 1.5rem;
-      margin-top: 1rem;
-  }
+.main__content p {
+  font-size: 1.5rem;
+  margin-top: 1rem;
+}
 
-  .main__btn {
-      padding: 12px 36px;
-      margin-top: 2rem;
-      margin-bottom: 3rem;
-  }
+.main__btn {
+  padding: 12px 36px;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
 }
 
 /* Media Query for Phones (max-width: 480px) */
@@ -394,29 +384,25 @@
     padding: 1rem; /* Adjust padding for smaller screens */
   }
 
-  .main__img--container img {
-    max-width: 80%; /* Scale down the image further */
-    height: auto; /* Maintain aspect ratio */
-    margin: 0 auto; /* Center the image */
-  }
-
-  .main__content h1, .main__content h2 {
-    font-size: 1.5rem; /* Reduce font size for headings */
-  }
-
-  .main__content p {
-    font-size: 0.9rem; /* Smaller text for better readability */
-  }
-
-  .main__btn {
-    padding: 8px 16px; /* Smaller button size */
-    font-size: 0.9rem;
-  }
+.main__img--container img {
+  max-width: 80%; /* Scale down the image further */
+  height: auto; /* Maintain aspect ratio */
+  margin: 0 auto; /* Center the image */
 }
 
+.main__content h1, .main__content h2 {
+  font-size: 1.5rem; /* Reduce font size for headings */
+}
 
+.main__content p {
+  font-size: 0.9rem; /* Smaller text for better readability */
+}
 
-
+.main__btn {
+  padding: 8px 16px; /* Smaller button size */
+  font-size: 0.9rem;
+}
+}
 
 
 /* footer CSS */
@@ -550,23 +536,23 @@
     padding-top: 2rem;
   }
 
-  #footer__logo {
-    margin-bottom: 2rem;
-  }
+#footer__logo {
+  margin-bottom: 2rem;
+}
 
-  .website__rights {
-    margin-bottom: 2rem;
-    justify-content: center;
-    text-align: center;
-  }
+.website__rights {
+  margin-bottom: 2rem;
+  justify-content: center;
+  text-align: center;
+}
 
-  .footer__link--wrapper {
-    flex-direction: column;
-  }
+.footer__link--wrapper {
+  flex-direction: column;
+}
 
-  .social__media--wrap {
-    flex-direction: column;
-  }
+.social__media--wrap {
+  flex-direction: column;
+}
 }
 
 @media screen and (max-width: 480px) {
@@ -578,26 +564,19 @@
 }
 
 
-
-
-
-
-
-
-
 /* other pages */
 .highlight-pink {
-  background: linear-gradient(180deg,rgba(255,255,255, 0) 65%, #ffd3b7 65%);
+  background: linear-gradient(180deg, rgba(255,255,255, 0) 65%, #ffd3b7 65%);
 }
 .highlight-white {
-  background: linear-gradient(180deg,rgba(255,255,255, 0) 65%, #fff 65%);
+  background: linear-gradient(180deg, rgba(255,255,255, 0) 65%, #fff 65%);
 }
 .thin-highlight-white {
-  background: linear-gradient(180deg,rgba(255,255,255, 0) 80%, #ffd3b7 80%);
+  background: linear-gradient(180deg, rgba(255,255,255, 0) 80%, #ffd3b7 80%);
 }
 
 .thin-highlight-pink {
-  background: linear-gradient(180deg,rgba(255,255,255, 0) 80%, #ffd3b7 80%);
+  background: linear-gradient(180deg, rgba(255,255,255, 0) 80%, #ffd3b7 80%);
 }
 
 .thick-highlight-pink {
@@ -608,7 +587,6 @@
   margin-right: 10px;
   margin-left: 10px;
 }
-  
 
 
 a {
@@ -737,12 +715,6 @@ p {
 }
 
 
-
-
-
-
-
-
 /* ===== ABOUT HERO (match home hero look) ===== */
 .about-hero {
   background: #141414;                /* same as .main */
@@ -833,14 +805,14 @@ p {
     padding: 60px 24px;
     gap: 28px;
   }
-  .about-hero__photo-wrap {
-    width: 240px;
-    height: 240px;
-    margin: 0 auto;
-  }
-  .about-hero__kicker { font-size: 3rem; }
-  .about-hero__title  { font-size: 2.4rem; letter-spacing: 0.12rem; }
-  .skills-box         { margin: 0 auto; }
+.about-hero__photo-wrap {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto;
+}
+.about-hero__kicker { font-size: 3rem; }
+.about-hero__title  { font-size: 2.4rem; letter-spacing: 0.12rem; }
+.skills-box         { margin: 0 auto; }
 }
 
 .about-hero__description {
@@ -852,8 +824,8 @@ p {
 }
 
 /* =========================
-   DOCUMENTS PAGE
-   ========================= */
+DOCUMENTS PAGE
+========================= */
 
 .documents-page {
   background: #fff;
@@ -931,12 +903,12 @@ p {
     margin: 40px auto 60px;
   }
 
-  .pdf-frame {
-    width: 100%;
-    height: 75vh;
-  }
+.pdf-frame {
+  width: 100%;
+  height: 75vh;
+}
 
-  .document-section {
-    margin-bottom: 60px;
-  }
+.document-section {
+  margin-bottom: 60px;
+}
 }
