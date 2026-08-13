@@ -127,6 +127,7 @@
 
 /* MOBILE RESPONSIVE media query */
 @media screen and (max-width: 960px) {
+
   .navbar__container {
     display: flex;
     justify-content: space-between;
@@ -136,88 +137,141 @@
     max-width: 1300px;
     padding: 0;
   }
-.navbar__menu {
-  display: grid;
-  grid-template-columns: auto;
-  margin: 0;
-  width: 100%;
-  position: absolute;
-  /* annimation of the hamburger is at the top */
-  top: -1000px;
-  opacity: 0;
-  transform: all 0.5s ease;
-  height: 50vh;
-  /* able to click on icon to trigger */
-  z-index: -1;
-  background: #131313
-}
-/* javascript to trigger this */
-.navbar__menu.active {
-  /* background: #131313; */
-  /* show entire active menu */
-  top: 100%;
-  opacity: 1;
-  z-index: 99;
-  transition: all 0.5s ease;
-  height: 50vh;
-  font-size: 1.6rem;
-}
-#navbar__logo {
-  padding-left: 25px;
-}
-/* targeting the actual bars */
-.navbar__toggle .bar {
-  width: 25px;
-  height: 3px;
-  margin: 5px auto;
-  transition: all 0.3s ease-in-out;
-  background-color: #fff;
-}
-.navbar__item {
-  width: 100%;
-}
-.navbar__links {
-  text-align: center;
-  padding: 2rem;
-  width: 100%;
-  display: table;
-}
-/* add bars */
-#mobile-menu {
-  position: absolute;
-  top: 20%;
-  right: 5%;
-  transform: translate(5%, 20%);
-}
-.navbar__btn {
-  padding-bottom: 2rem;
-}
-.button {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  margin: 0;
-}
-/* toggle */
-.navbar__toggle .bar {
-  display: block;
-  cursor: pointer;
-}
 
-/* animation for the hamburger for JS */
-#moble-menu.is-active .bar:nth-child(2) {
-  opacity: 0;
-}
-/* 1st bar annimation */
-#moble-menu.is-active .bar:nth-child(1) {
-  transform: translate(8px) rotates(45deg);
-}
-/* 3st bar annimation */
-#moble-menu.is-active .bar:nth-child(3) {
-  transform: translate(-8px) rotates(-45deg);
-}
+  .navbar__menu {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin: 0;
+    width: 100%;
+
+    position: absolute;
+    left: 0;
+
+    /* hidden above navbar until opened */
+    top: -1000px;
+
+    opacity: 0;
+    z-index: -1;
+
+    /* IMPORTANT: let menu size itself to its contents */
+    height: auto;
+
+    background: #131313;
+
+    transition: all 0.5s ease;
+  }
+
+
+  /* opened hamburger menu */
+  .navbar__menu.active {
+    top: 100%;
+    opacity: 1;
+    z-index: 99;
+
+    /* IMPORTANT: do not use 50vh */
+    height: auto;
+    min-height: fit-content;
+
+    padding-bottom: 25px;
+
+    background: #131313;
+
+    transition: all 0.5s ease;
+    font-size: 1.6rem;
+  }
+
+
+  #navbar__logo {
+    padding-left: 25px;
+  }
+
+
+  /* hamburger bars */
+  .navbar__toggle .bar {
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+
+    display: block;
+
+    background-color: #fff;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease-in-out;
+  }
+
+
+  /* each navbar row */
+  .navbar__item {
+    width: 100%;
+    height: auto;
+  }
+
+
+  .navbar__links {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 2rem;
+
+    text-align: center;
+  }
+
+
+  /* hamburger position */
+  #mobile-menu {
+    position: absolute;
+
+    top: 20%;
+    right: 5%;
+
+    transform: translate(5%, 20%);
+  }
+
+
+  /* about/profile button row */
+  .navbar__btn {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 1rem 25px 1.5rem;
+  }
+
+
+  .button {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 70px;
+
+    margin: 0;
+  }
+
+
+  /* hamburger animation */
+  #mobile-menu.is-active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  #mobile-menu.is-active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  #mobile-menu.is-active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
 
 }
 
