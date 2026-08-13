@@ -1311,7 +1311,7 @@ DOCUMENTS PAGE
 
 
 /* =========================
-   TOUCH / NO-HOVER DEVICES
+   TOUCH DEVICES / MOBILE
    ========================= */
 
 @media (hover: none), (pointer: coarse) {
@@ -1319,17 +1319,21 @@ DOCUMENTS PAGE
   .project-card {
     aspect-ratio: auto;
     overflow: hidden;
+    background: #141414;
   }
 
   .project-card__media {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
   }
 
+  /* Make the description a normal section BELOW the media */
   .project-card__overlay {
     position: static;
+    inset: auto;
 
     width: 100%;
 
@@ -1344,18 +1348,20 @@ DOCUMENTS PAGE
 
   .project-card__content {
     width: 100%;
+    min-height: auto;
 
     color: #fff;
     text-align: left;
+
+    display: block;
 
     transform: none;
   }
 
   .project-card__content h3 {
     position: static;
-
-    margin: 0 0 14px;
-    padding: 0;
+    top: auto;
+    z-index: auto;
 
     color: #E77500;
     background: transparent;
@@ -1363,16 +1369,22 @@ DOCUMENTS PAGE
     font-size: 1.35rem;
     font-weight: 700;
 
+    margin: 0 0 14px 0;
+    padding: 0;
+
     text-align: left;
   }
 
   .project-card__content p {
-    margin: 0;
+    display: block;
 
     color: #fff;
 
     font-size: 0.95rem;
     line-height: 1.6;
+
+    margin: 0;
+    padding: 0;
 
     text-align: left;
   }
@@ -1395,6 +1407,7 @@ DOCUMENTS PAGE
     color: #E77500;
     text-decoration: none;
   }
+
 }
 
 
