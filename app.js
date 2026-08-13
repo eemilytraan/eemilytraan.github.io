@@ -19,19 +19,6 @@ if (menu && menuLinks) {
 
 const projectVideos = document.querySelectorAll('.project-video');
 
-/*
-   Detect the type of device based on interaction capability,
-   NOT screen width.
-
-   Desktop/laptop:
-   - has a precise pointer (mouse/trackpad)
-   - supports hover
-
-   Phone/tablet:
-   - typically has a coarse pointer
-   - does not have true hover
-*/
-
 const canHover = window.matchMedia(
     '(hover: hover) and (pointer: fine)'
 ).matches;
@@ -46,31 +33,67 @@ projectVideos.forEach(video => {
     let hasStarted = false;
 
 
-    /* -------------------------
-       INITIAL VIDEO STATE
-       ------------------------- */
+    /* =========================
+       INITIAL VIDEO SETUP
+       ========================= */
 
     video.muted = true;
     video.playsInline = true;
 
-    video.addEventListener('loadeddata', () => {
+    /*
+       Force the browser to load the video.
+       This is especially important on mobile,
+       where the first frame may otherwise
+       appear as a black box.
+    */
+
+    video.preload = 'auto';
+    video.load();
+
+
+    /*
+       Once metadata is available, move slightly
+       into the video so the browser actually
+       decodes and displays a frame.
+    */
+
+    video.addEventListener('loadedmetadata', () => {
+
         video.pause();
-        video.currentTime = 0;
+
+        if (video.duration > 0) {
+            video.currentTime = 0.01;
+        }
+
+    });
+
+
+    /*
+       Once that frame has been decoded,
+       leave the video paused there.
+
+       This becomes the visible "thumbnail"
+       without needing a poster image.
+    */
+
+    video.addEventListener('seeked', () => {
+
+        if (!hasStarted) {
+            video.pause();
+        }
+
     });
 
 
     /* =========================
-       DESKTOP / LAPTOP
+       DESKTOP / HOVER DEVICES
        ========================= */
 
     if (canHover) {
 
         /*
            HOVER:
-           Description appears over the video.
-
-           If the video is currently playing,
-           pause it so the user can read.
+           Pause while description is visible.
         */
 
         card.addEventListener('mouseenter', () => {
@@ -84,13 +107,7 @@ projectVideos.forEach(video => {
 
         /*
            UNHOVER:
-
-           First time:
-           Start video from the beginning.
-
-           Later:
-           Resume video from wherever it was
-           paused when the user hovered again.
+           Start or resume video.
         */
 
         card.addEventListener('mouseleave', () => {
@@ -107,21 +124,13 @@ projectVideos.forEach(video => {
 
 
     /* =========================
-       MOBILE / TOUCH DEVICE
+       MOBILE / TOUCH DEVICES
        ========================= */
 
     else {
 
         /*
-           Mobile has no hover.
-
-           The new CSS already displays:
-           VIDEO
-           TITLE
-           DESCRIPTION
-
-           Therefore, tapping the actual video
-           toggles play/pause.
+           Tap video to play/pause.
         */
 
         video.addEventListener('click', () => {
@@ -154,7 +163,12 @@ projectVideos.forEach(video => {
         hasStarted = false;
 
         video.pause();
-        video.currentTime = 0;
+
+        /*
+           Return to the same visible first frame.
+        */
+
+        video.currentTime = 0.01;
 
     });
 
