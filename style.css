@@ -912,3 +912,248 @@ DOCUMENTS PAGE
   margin-bottom: 60px;
 }
 }
+
+/* =========================
+   PERSONAL PROJECT GALLERY
+   ========================= */
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+
+/* =========================
+   PROJECT CARD
+   ========================= */
+
+.project-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #141414;
+}
+
+
+/* Image / video */
+
+.project-card__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+
+/* =========================
+   HOVER OVERLAY
+   ========================= */
+
+.project-card__overlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(40, 40, 40, 0.82);
+
+  opacity: 0;
+  transition: opacity 0.35s ease;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 28px;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+}
+
+
+/* Chrome / Edge / Safari scrollbar */
+
+.project-card__overlay::-webkit-scrollbar {
+  width: 6px;
+}
+
+.project-card__overlay::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.project-card__overlay::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+}
+
+
+/* =========================
+   OVERLAY CONTENT
+   ========================= */
+
+.project-card__content {
+  width: 100%;
+  min-height: 100%;
+
+  color: #fff;
+  text-align: left;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  transform: translateY(12px);
+  transition: transform 0.35s ease;
+}
+
+
+/* Project title */
+
+.project-card__content h3 {
+  color: #E77500;
+
+  font-size: 1.6rem;
+  font-weight: 700;
+
+  text-align: center;
+
+  margin: 0 0 22px 0;
+  padding: 8px 0 12px;
+
+  position: sticky;
+  top: -28px;
+  z-index: 2;
+
+  background: rgba(40, 40, 40, 0.96);
+}
+
+
+/* Project description */
+
+.project-card__content p {
+  color: #fff;
+
+  font-size: 1rem;
+  line-height: 1.65;
+
+  margin: 0;
+  padding-bottom: 20px;
+
+  text-align: left;
+}
+
+
+/* Lists inside project descriptions */
+
+.project-card__content ul {
+  color: #fff;
+
+  margin: 14px 0 0;
+  padding-left: 22px;
+
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.project-card__content li {
+  margin-bottom: 8px;
+}
+
+
+/* Links inside overlay */
+
+.project-card__content a {
+  color: #E77500;
+  text-decoration: none;
+}
+
+.project-card__content a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================
+   HOVER EFFECTS
+   ========================= */
+
+.project-card:hover .project-card__overlay {
+  opacity: 1;
+}
+
+.project-card:hover .project-card__content {
+  transform: translateY(0);
+}
+
+.project-card:hover .project-card__media {
+  transform: scale(1.04);
+}
+
+
+/* Keep overlay interactive while scrolling */
+
+.project-card__overlay:hover {
+  opacity: 1;
+}
+
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media screen and (max-width: 900px) {
+
+  .project-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .project-card__overlay {
+    padding: 22px;
+  }
+
+  .project-card__content h3 {
+    font-size: 1.4rem;
+    top: -22px;
+  }
+
+  .project-card__content p,
+  .project-card__content ul {
+    font-size: 0.95rem;
+  }
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media screen and (max-width: 768px) {
+
+  .project-gallery {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .project-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-card__overlay {
+    padding: 20px;
+  }
+
+  .project-card__content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    top: -20px;
+  }
+
+  .project-card__content p,
+  .project-card__content ul {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
