@@ -53,7 +53,7 @@
 #navbar__logo {
   background-color: #fff;
   /* gradient text */
-  background-image: linear-gradient(to top, #b0b29a 0%, #fff 100%);
+  background-image: linear-gradient(to top, #ffdfc8 0%, #fff 100%);
   background-size: 100%;
   -webkit-background-clip: text;
   -moz-background-clip: text;
@@ -111,7 +111,7 @@
   border: none;
   outline: none;
   border-radius: 4px;
-  background-color: #b0b29a;
+  background-color: #ffdfc8;
   color: black;
 }
 .navbar__links:hover {
@@ -302,7 +302,7 @@
 .main__content h1 {
   font-size: 4rem;
   background-color: #fff;
-  background-image: linear-gradient(to top, #b0b29a, 0%, #fff 100%);
+  background-image: linear-gradient(to top, #ffdfc8, 0%, #fff 100%);
   background-size: 100%;
   -webkit-background-clip: text;
   -moz-background-clip: text;
@@ -331,7 +331,7 @@
 
 .main__btn {
   font-size: 1rem;
-  background-image: linear-gradient(to top, #fff 0%, #b0b29a 100%);
+  background-image: linear-gradient(to top, #fff 0%, #ffdfc8 100%);
   padding: 14px 32px;
   border: none;
   border-radius: 4px;
@@ -515,7 +515,7 @@
 }
 
 .footer__link--items a:hover {
-  color: #b0b29a;
+  color: #ffdfc8;
   transition: 0.3s ease-out;
 }
 
@@ -650,7 +650,7 @@ a {
 }
 
 a:hover, a:focus {
-  color: #6769f0;
+  color: #ffdfc8;
 }
 
 .margin {
