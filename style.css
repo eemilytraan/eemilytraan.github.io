@@ -620,7 +620,7 @@
 
 
 .footer__link--items a:hover {
-  color: #b0b29a;
+  color: #FF671F;
   transition: 0.3s ease-out;
 }
 
@@ -700,7 +700,7 @@
 
 
 .social__icon--link:hover {
-  color: #b0b29a;
+  color: #ffdfc8;
   transition: 0.3s ease-out;
 }
 
@@ -804,7 +804,7 @@ a {
 }
 
 a:hover, a:focus {
-  color: #ffdfc8;
+  color: #FF671F;
 }
 
 .margin {
