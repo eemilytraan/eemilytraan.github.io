@@ -146,15 +146,11 @@
 
                             <br><br>
 
-                            Five flex sensors mounted on a wearable glove measure the bending of
-                            each finger, and an Arduino Mega processes these analog signals to
-                            control five servo motors that actuate the corresponding fingers of
-                            a tendon-driven robotic hand. Force-sensitive resistors (FSRs) mounted
-                            on the robotic fingertips detect when the hand makes contact with an
-                            object. When contact is detected, the Arduino activates a vibration
-                            motor on the corresponding finger of the glove, providing real-time
-                            haptic feedback, while simultaneously transmitting the contact
-                            information to a computer through serial communication.
+                            Five <strong>flex sensors</strong> mounted on a wearable glove measure the bending of each finger, and an Arduino Mega processes these analog signals to control five <strong>servo motors</strong> that actuate the corresponding fingers of a tendon-driven robotic hand. 
+                            
+                            <strong>Force-sensitive resistors (FSRs)</strong> mounted
+                            on the robotic fingertips detect when the hand makes contact with an object. When contact is detected, the Arduino activates a <strong>vibration motor</strong> on the corresponding finger of the glove, providing real-time
+                            haptic feedback, while simultaneously transmitting the contact information to a computer through serial communication.
 
                             <br><br>
 
@@ -167,6 +163,30 @@
                     </div>
                 </div>
             </div>
+
+            <!-- PES -->
+            <div class="project-card">
+                <img
+                    class="project-card__media"
+                    src="images/pes.png"
+                    alt="Project 1"
+                />
+
+                <div class="project-card__overlay">
+                    <div class="project-card__content">
+                        <h3>Manned Electric Speedboat</h3>
+                        <p>
+                            This project involved the collaborative design, integration, and testing of electrical and embedded systems for Princeton Electric Speedboating’s electric racing boat as part of a ~6-person electrical team. 
+                            <br><br>My primary responsibility was the boat’s telemetry system, where I worked extensively with a <strong>Raspberry Pi to integrate vehicle data with the inverter and support real-time system monitoring</strong>. This included configuring and debugging the Raspberry Pi through SSH, integrating CAN communication and CAN messages, and working with expansion hardware including a <strong>CAN HAT, power-management HAT, and M.2 4G/5G connectivity HAT</strong>. I also contributed to inverter bring-up and motor-control testing, including work toward commanding the inverter and spinning the motor through the system’s control architecture.
+                            <br><br> On the hardware side, I contributed to the team’s custom PCB design in KiCad, with particular involvement in the LDO and buck-converter power regulation circuitry. I also worked extensively in <strong>PCB layout, reviewing component datasheets and footprints for electrical and mechanical compatibility, resizing undersized components to improve manufacturability and hand assembly, and reorganizing the board layout as the design evolved</strong>. After fabrication, I helped hand-solder and assemble the PCB, including reworking small surface-mount components, followed by hardware bring-up and debugging to verify the board’s functionality.
+                            <br><br> The completed boat placed <strong>1st</strong> in the 5-mile Manned Planing Division at the 2026 Promoting Electric Propulsion (PEP) competition, earning 94.0 points with a 12:34 minute race time.
+                            <br><br> <strong> <span class="highlight-pink">Skills:</span> CAN Bus • CAN Messaging • Telemetry • Raspberry Pi • Linux • SSH • Inverter Integration • Motor Control • Embedded Systems • KiCad • PCB Design • PCB Layout • Buck Converters • LDO Regulators • Power Regulation • Component Selection • Datasheet Analysis • PCB Footprints • Hardware Integration • Hardware Debugging • System Testing • Power Electronics </strong>
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
 
 
             <!-- WALL-E -->
@@ -185,13 +205,12 @@
                     <div class="project-card__content">
                         <h3>WALL-E Neck Prototype</h3>
                         <p>
-                            The first WALL-E neck prototype was designed to test a <strong>two-axis motorized mechanism for controlling the position and orientation of the robot’s head</strong>. 
-                            <br><br>The mechanical assembly was first modeled in CAD, incorporating two motors, a gear train, rotating shafts, and supporting brackets to translate motor rotation into controlled neck movement. One motor drives the lower joint, rotating the main neck linkage and allowing the neck to pivot forward and backward, while the second motor drives the upper joint to independently adjust the angle of the head relative to the neck. The gear-based transmission transfers torque from each motor to its respective joint while allowing the motors to remain compactly integrated into the structure.
+                            This project involved the collaborative design, fabrication, and testing of a functional WALL-E robot as part of a ~3-person mechanical team.
+                            <br><br>
+                            The WALL-E neck prototype was designed to test a <strong>two-axis motorized mechanism for controlling the position and orientation of the robot’s head</strong>. 
+                            <br><br>The mechanical assembly was first modeled in CAD, incorporating <strong>two motors, a gear train, rotating shafts, and supporting brackets</strong> to translate motor rotation into controlled neck movement. One motor drives the lower joint, rotating the main neck linkage and allowing the neck to pivot forward and backward, while the second motor drives the upper joint to independently adjust the angle of the head relative to the neck. The gear-based transmission transfers torque from each motor to its respective joint while allowing the motors to remain compactly integrated into the structure.
                             <br><br>After fabricating and assembling the mechanical components, a simple <strong>H-bridge motor driver circuit</strong> was constructed to prototype the electrical actuation of the mechanism. The H-bridge allowed the polarity applied to each DC motor to be reversed, enabling bidirectional rotation and therefore movement of each joint in both directions. 
                             <br><br>This prototype served as an initial proof of concept for integrating the CAD-designed mechanical transmission with electronic motor control to produce an articulated, multi-degree-of-freedom neck mechanism.
-
-                            <br><br>
-                            This project is in collaboration with the Princeton Robotics Club WALL-E Mechanical Team.
 
                             <br><br> <strong> 
                                 <span class="highlight-pink">Skills:</span> CAD (Onshape) • DC Motors • H-Bridge Motor Drivers • Gear Trains • Mechanical Design • Motor Control • Electromechanical Systems • Rapid Prototyping • Fabrication • Hardware Debugging </strong>
@@ -215,7 +234,7 @@
                         <p>
                             This project will involve the design and development of a custom quadcopter and flight control system built from individual electrical and mechanical components. 
                             <br><br>The planned system will integrate brushless DC motors, electronic speed controllers (ESCs), a LiPo power system, a microcontroller-based flight controller, an inertial measurement unit (IMU), and wireless communication for remote control. 
-                            <br><br>The flight controller will use accelerometer and gyroscope measurements to estimate the drone’s orientation, with the goal of implementing sensor fusion and PID-based feedback control to stabilize roll, pitch, and yaw by continuously adjusting individual motor speeds. 
+                            <br><br>The flight controller will use <strong>accelerometer and gyroscope measurements</strong> to estimate the drone’s orientation, with the goal of implementing sensor fusion and <strong>PID-based feedback control</strong> to stabilize roll, pitch, and yaw by continuously adjusting individual motor speeds. 
                             <br><br>Firmware will be developed to handle sensor acquisition, motor commands, control algorithms, and communication between the drone and transmitter.
                             <br><br> <strong> <span class="highlight-pink">Skills:</span> Embedded Systems • C/C++ • Microcontrollers • IMU Sensors • Sensor Fusion • PID Control • Feedback Control • BLDC Motor Control • ESCs • PWM/DShot • Power Electronics • LiPo Power Systems • Wireless Communication • Hardware Integration • System Testing & Debugging </strong>
 
@@ -260,8 +279,8 @@
                         <h3>Atom-Inspired Acrylic Puzzle Keychain</h3>
                         <p>
                             This project involved the design and fabrication of an atom-inspired interlocking puzzle keychain using laser-cut acrylic. 
-                            <br><br> As a team (4), we first established the overall geometry, dimensions, and assembly requirements for the puzzle, then divided the design so that each member was responsible for creating an individual interlocking piece in SolidWorks. Because the pieces were designed separately, maintaining consistent measurements and tolerances was important to ensure that the final components fit together correctly. 
-                            <br><br> The completed CAD designs were then fabricated from different colors of acrylic using laser cutting and assembled into a compact, functional keychain. The project provided hands-on experience translating shared design specifications into individually manufactured components that integrate into a complete mechanical assembly.
+                            <br><br> As a team (4), we first established the overall <strong>geometry, dimensions, and assembly requirements</strong> for the puzzle, then divided the design so that each member was responsible for creating an individual interlocking piece in SolidWorks. Because the pieces were designed separately, maintaining consistent measurements and tolerances was important to ensure that the final components fit together correctly. 
+                            <br><br> The completed CAD designs were then fabricated from different colors of acrylic using <strong>laser cutting</strong> and assembled into a compact, functional keychain. The project provided hands-on experience translating shared design specifications into individually manufactured components that integrate into a complete mechanical assembly.
 
                              <br><br> <strong> <span class="highlight-pink">Skills:</span> CAD (SolidWorks) • Laser Cutting • Acrylic Fabrication • Mechanical Design • Design for Manufacturing (DFM) • Dimensional Tolerancing • Design Integration • Technical Measurements • Collaborative Engineering Design</strong>
 
@@ -314,7 +333,7 @@
                 <br><br>
 
                 I designed the site structure and user interface while developing
-                the front end using HTML, CSS, and JavaScript to ensure the website
+                the front end using <strong>HTML, CSS, and JavaScript</strong> to ensure the website
                 functions across desktop and mobile devices.
 
                 <br><br>
@@ -347,8 +366,8 @@
                     <div class="project-card__content">
                         <h3>MD Anderson Medical Device Projects</h3>
                         <p>
-                            Proprietary medical device projects in collaboration with the MD Anderson Cancer Center, including the design and development of novel devices for cancer treatment and research. These projects involve interdisciplinary collaboration, prototyping, and testing to address clinical needs and improve patient outcomes.
-
+                            Proprietary medical device projects in collaboration with the MD Anderson Cancer Center, including the design and development of <strong>novel devices</strong> for cancer treatment and research. These projects involve interdisciplinary collaboration, prototyping, and testing to address clinical needs and improve patient outcomes.
+                            <br><br> My electromechanical medical device prototype placed <strong>3rd</strong> at the UT MD Anderson 2026 CATALYST Poster Symposium, recognizing the project’s engineering design, functionality, and potential clinical impact.
                             <br><br><strong><span class="highlight-pink">Skills:</span>
 Medical Device Design • Circuit Design • KiCad • PCB Design • Data Acquisition • Embedded Systems • I2C • UART • Serial Communication • Electromechanical Prototyping • CAD (SolidWorks) • Bench Testing • Hardware Debugging • Rapid Prototyping • Interdisciplinary Collaboration • Clinical Needs Assessment • Testing & Validation • Regulatory Considerations </strong>
 
