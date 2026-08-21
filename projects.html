@@ -169,7 +169,7 @@
                 <img
                     class="project-card__media"
                     src="images/pes.png"
-                    alt="Project 1"
+                    alt="Project 3"
                 />
 
                 <div class="project-card__overlay">
@@ -225,7 +225,7 @@
                 <img
                     class="project-card__media"
                     src="images/drone.png"
-                    alt="Project 4"
+                    alt="Project 5"
                 />
 
                 <div class="project-card__overlay">
@@ -244,34 +244,59 @@
                 </div>
             </div>
 
-            <!-- Car Lab -->
+
+            <!-- PUNC -->
             <div class="project-card">
                 <img
                     class="project-card__media"
-                    src="https://ece.princeton.edu/sites/g/files/toruqf1836/files/styles/16x9_750w_422h/public/pages/research_featured_ies.jpg?itok=Uml9lXPc"
-                    alt="Project 4"
+                    src="images/punc.png"
+                    alt="Project 6"
                 />
 
                 <div class="project-card__overlay">
                     <div class="project-card__content">
-                        <h3>Car Lab</h3>
+                        <h3>16-Bit Microprocessor & FPGA Implementation</h3>
                         <p>
-                            Upcoming!
+                            This project involved the collaborative design, implementation, and hardware deployment of PUnC (Princeton University Computer), a 16-bit stored-program microprocessor, using Verilog and Xilinx Vivado. The processor was built around a custom datapath and finite-state-machine controller following a fetch-decode-execute architecture, integrating a register file, memory, program counter, instruction register, ALU, condition codes, multiplexers, and supporting control logic. The datapath and corresponding control signals were designed to execute a subset of the LC-3 instruction set, including arithmetic, logical, branching, subroutine, load/store, and indirect-memory operations.
+                            <br><br>The completed processor was first verified through Verilog simulation and instruction-level testbenches, then synthesized and implemented in Vivado for deployment onto a <strong>Xilinx Artix-7 FPGA</strong> on a <strong>Digilent Basys3 board</strong>. The FPGA implementation mapped processor debug signals to physical switches, LEDs, buttons, and a four-digit seven-segment display, allowing direct inspection of the program counter, register file, and memory during execution. After successful synthesis and implementation, the design was converted into a <strong>bitstream</strong>, programmed onto the FPGA, and tested interactively on physical hardware. As a final demonstration, we wrote and executed a <strong>custom LC-3 assembly program</strong> that calculates the least common multiple (LCM) of two integers using register operations, conditional branches, repeated addition, and subtraction.
 
-                            <br><br> Car Lab — the Princeton course that serves as a rite of passage for electrical engineering students — has evolved well beyond its early days of self-driving model cars. Officially titled “Building Real Systems,” Car Lab requires all students to apply their knowledge to assembling a robotic project.
-
+                             <br><br> <strong> <span class="highlight-pink">Skills:</span> Verilog • Xilinx Vivado • FPGA Development • Xilinx Artix-7 • Digilent Basys3 • RTL Design • Digital Logic Design • Computer Architecture • Microprocessor Design • Datapath Design • Finite State Machines (FSMs) • LC-3 Assembly • Instruction Set Architecture (ISA) • ALU Design • Register Files • Memory Architecture • Control Logic • Multiplexers • FPGA Synthesis • Implementation • Bitstream Generation • Hardware Programming • Hardware Simulation • Testbenches • Digital Hardware Debugging</strong>
 
                         </p>
                     </div>
                 </div>
             </div>
 
+
+            <!-- SIMON -->
+            <div class="project-card">
+                <img
+                    class="project-card__media"
+                    src="images/simon.png"
+                    alt="Project 7"
+                />
+
+                <div class="project-card__overlay">
+                    <div class="project-card__content">
+                        <h3>Simon — FPGA Memory Game</h3>
+                        <p>
+                            This project involved the collaborative design, implementation, and testing of a <strong>two-player Simon memory game</strong> as a <strong>register-transfer level (RTL) digital system</strong> using Verilog. We developed the system architecture by designing a high-level state machine, datapath, and finite-state-machine controller to manage four gameplay states: <strong>input, playback, repeat, and done</strong>. The datapath integrated registers, counters, comparators, input-validation logic, and a 64-entry, 4-bit memory to store and retrieve an expanding sequence of player-generated patterns. Control logic coordinated memory writes, sequence indexing, pattern validation, LED outputs, and state transitions as players alternated between adding, viewing, and reproducing the stored sequence.
+                            <br><br>The design was implemented in Verilog and extensively verified through modular and system-level testbenches, including reset behavior, legal and illegal input handling, sequential memory reads and writes, playback ordering, correct and incorrect pattern comparisons, and game-ending conditions. The completed design was then synthesized and implemented in Xilinx Vivado on a <Strong>Xilinx Artix-7 FPGA</Strong>, transforming the RTL design into a physically playable Simon game. The FPGA used switches for four-bit player inputs and difficulty selection, LEDs to display patterns and game states, and a pushbutton clock to advance gameplay. A <strong>50 MHz system clock</strong> and <strong>button-debouncing module</strong> were also incorporated to produce a clean clock signal from the physical pushbutton during FPGA operation.
+
+                             <br><br> <strong> <span class="highlight-pink">Skills:</span> Verilog • Xilinx Vivado • FPGA Development • Xilinx Artix-7 • RTL Design • Digital Logic Design • Datapath Design • Finite State Machines (FSMs) • High-Level State Machines (HLSMs) • Memory Architecture • Registers & Counters • Comparator Logic • Control Logic • Sequential Logic • Synchronous Systems • Hardware Simulation • Testbenches • FPGA Synthesis • FPGA Implementation • Hardware Debugging • Button Debouncing</strong>
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
             <!-- Puzzle -->
             <div class="project-card">
                 <img
                     class="project-card__media"
                     src="images/puzzle.png"
-                    alt="Project 4"
+                    alt="Project 8"
                 />
 
                 <div class="project-card__overlay">
@@ -288,6 +313,55 @@
                     </div>
                 </div>
             </div>
+
+
+            <!-- MD Anderson -->
+            <div class="project-card">
+                <img
+                    class="project-card__media"
+                    src="images/echomod.png"
+                    alt="Project 9"
+                />
+
+                <div class="project-card__overlay">
+                    <div class="project-card__content">
+                        <h3>EchoMod — Subdermal Ultrasonic Echolocation System</h3>
+                        <p>
+                            This project involved the conceptual design and engineering analysis of EchoMod, a subdermal ultrasonic sensing system designed to augment human spatial perception through echolocation. 
+                            <br><br> The system integrates a PZT MEMS ultrasonic transducer array for transmitting and receiving echoes, an IMU for tracking head motion, a mastoid processing unit for signal processing and wireless power, and a bone-anchored hearing interface to translate environmental information into perceptible spatial cues. 
+                            <br><br>The design uses a closed-loop architecture in which ultrasonic echoes are processed to estimate obstacle distance, direction, and motion, then encoded into bone-conduction feedback that updates continuously as the user moves. Engineering analysis focused on the feasibility of a fully integrated implant, including acoustic impedance matching, thermal and power constraints, mechanical reliability, and long-term biocompatibility.
+                            <br><br> <strong><span class="highlight-pink">Skills:</span> Biomedical Device Design • Ultrasonic Sensing • PZT MEMS / PMUTs • Piezoelectric Transducers • IMU Sensing • Signal Processing • Sensor Fusion • Closed-Loop Systems • Bone-Conduction Interfaces • Wireless Power Transfer • Li-Ion Power Systems • Acoustic Impedance Matching • Thermal Analysis • Biocompatibility • Implantable Electronics • Engineering Feasibility Analysis</strong>
+
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- echomod -->
+            <div class="project-card">
+                <img
+                    class="project-card__media"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWt_SQWcgYmxSiOqf9yHAGs5a69X9gwNIsS_9B4DyOwA&s=10"
+                    alt="Project 10"
+                />
+
+                <div class="project-card__overlay">
+                    <div class="project-card__content">
+                        <h3>MD Anderson Medical Device Projects</h3>
+                        <p>
+                            Proprietary medical device projects in collaboration with the MD Anderson Cancer Center, including the design and development of <strong>novel devices</strong> for cancer treatment and research. These projects involve interdisciplinary collaboration, prototyping, and testing to address clinical needs and improve patient outcomes.
+                            <br><br> My electromechanical medical device prototype placed <strong>3rd</strong> at the UT MD Anderson 2026 CATALYST Poster Symposium, recognizing the project’s engineering design, functionality, and potential clinical impact.
+                            <br><br><strong><span class="highlight-pink">Skills:</span> Medical Device Design • Circuit Design • KiCad • PCB Design • Data Acquisition • Embedded Systems • I2C • UART • Serial Communication • Electromechanical Prototyping • CAD (SolidWorks) • Bench Testing • Hardware Debugging • Rapid Prototyping • Interdisciplinary Collaboration • Clinical Needs Assessment • Testing & Validation • Regulatory Considerations </strong>
+
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
 
 
              <!-- VSA WEBSITE PROJECT -->
@@ -354,29 +428,28 @@
 
 
 
-            <!-- MD Anderson -->
+
+            <!-- Car Lab -->
             <div class="project-card">
                 <img
                     class="project-card__media"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWt_SQWcgYmxSiOqf9yHAGs5a69X9gwNIsS_9B4DyOwA&s=10"
-                    alt="Project 4"
+                    src="https://ece.princeton.edu/sites/g/files/toruqf1836/files/styles/16x9_750w_422h/public/pages/research_featured_ies.jpg?itok=Uml9lXPc"
+                    alt="Project 9"
                 />
 
                 <div class="project-card__overlay">
                     <div class="project-card__content">
-                        <h3>MD Anderson Medical Device Projects</h3>
+                        <h3>Car Lab</h3>
                         <p>
-                            Proprietary medical device projects in collaboration with the MD Anderson Cancer Center, including the design and development of <strong>novel devices</strong> for cancer treatment and research. These projects involve interdisciplinary collaboration, prototyping, and testing to address clinical needs and improve patient outcomes.
-                            <br><br> My electromechanical medical device prototype placed <strong>3rd</strong> at the UT MD Anderson 2026 CATALYST Poster Symposium, recognizing the project’s engineering design, functionality, and potential clinical impact.
-                            <br><br><strong><span class="highlight-pink">Skills:</span> Medical Device Design • Circuit Design • KiCad • PCB Design • Data Acquisition • Embedded Systems • I2C • UART • Serial Communication • Electromechanical Prototyping • CAD (SolidWorks) • Bench Testing • Hardware Debugging • Rapid Prototyping • Interdisciplinary Collaboration • Clinical Needs Assessment • Testing & Validation • Regulatory Considerations </strong>
+                            Upcoming!
+
+                            <br><br> Car Lab — the Princeton course that serves as a rite of passage for electrical engineering students — has evolved well beyond its early days of self-driving model cars. Officially titled “Building Real Systems,” Car Lab requires all students to apply their knowledge to assembling a robotic project.
 
 
                         </p>
                     </div>
                 </div>
             </div>
-
-
 
 
 
