@@ -99,26 +99,79 @@
         <div class="project-gallery">
 
 
-            <!-- Car Lab -->
+            <!-- Robotic Hand - VIDEO -->
             <div class="project-card">
-                <img
-                    class="project-card__media"
-                    src="https://ece.princeton.edu/sites/g/files/toruqf1836/files/styles/16x9_750w_422h/public/pages/research_featured_ies.jpg?itok=Uml9lXPc"
-                    alt="Project 9"
-                />
+                <video
+                    class="project-card__media project-video"
+                    muted
+                    playsinline
+                    preload="auto"
+                >
+                    <source src="images/car.mp4" type="video/mp4">
+                    Your browser does not support this video.
+                </video>
 
                 <div class="project-card__overlay">
                     <div class="project-card__content">
-                        <h3>Car Lab -- Autonomous Vehicle Systems</h3>
-                        <p>
-                            This semester-long project involves working in a two-person team to convert a toy car into a closed-loop autonomous vehicle through progressive hardware and embedded control development. 
-                            <br><br> I am implementing the system around a PSoC microcontroller, interfacing sensors and actuators through ADC, PWM, timers, interrupts, and serial communication while developing embedded C firmware for real-time sensing and control. 
-                            <br><br>The vehicle will use feedback control to regulate motor speed under changing loads and inclines, followed by camera-based track detection and autonomous steering. Development includes characterizing physical system behavior, processing noisy sensor measurements, tuning control parameters, and debugging timing and hardware/software interactions with bench instrumentation.
-                            <br><br> The project culminates in designing a custom autonomous function that integrates sensing, computation, communication, and actuation into a complete sense-process-actuate feedback architecture.
-                            <br><br> <strong><span class="highlight-pink">Skills:</span> PSoC • Embedded C • Embedded Systems • Feedback Control • PID Control • PWM • ADC/DAC • Timers & Interrupts • UART • I2C • SPI • Sensor Interfacing • Motor Control • Camera-Based Sensing • Computer Vision • Signal Processing • Real-Time Control • Circuit Design • Hardware/Software Integration • Oscilloscope • Bench Testing • Hardware Debugging • System Integration </strong>
+                        <h3>Robotic Car with Speed Control and Autonomous Navigation</h3>
+                            <p>
+                This project involves the design, construction, and testing of an
+                <strong>embedded robotic car</strong> that controls its driving speed
+                using wheel-speed feedback and is being extended to navigate using
+                camera input.
 
+                <br><br>
 
-                        </p>
+                I built and integrated the car’s <strong>power-distribution,
+                voltage-regulator, and motor-drive circuits</strong>. Separate
+                batteries supply the high-current motor and the electronics, while
+                a common ground provides a reference for signals between them.
+                A PSoC 5LP microcontroller generates a 10 kHz PWM signal that
+                controls a MOSFET motor driver. During hardware bring-up, I used
+                a bench supply, multimeter, and oscilloscope to verify supply
+                voltages, circuit continuity, PWM frequency, and duty cycle
+                before testing the complete vehicle.
+
+                <br><br>
+
+                I completed the <strong>closed-loop speed-control system</strong>
+                using magnets mounted on the wheel and a Hall-effect sensor to
+                measure rotation. PSoC timer captures measure the time between
+                sensor pulses, and embedded firmware converts those measurements
+                into vehicle speed. The controller compares measured speed with
+                the target speed and adjusts motor PWM to respond to changing
+                driving conditions, including the increased load of a ramp.
+                Testing a fixed throttle setting first provided a baseline for
+                evaluating the feedback controller.
+
+                <br><br>
+
+                I have also completed the <strong>camera-navigation hardware</strong>
+                and am developing the remaining navigation software. The camera
+                subsystem integrates a CMOS camera and an LM1881 sync separator,
+                which provides timing signals from the composite video feed.
+                The firmware will use timed video measurements to detect the
+                track line and calculate steering commands for the servo.
+
+                <br><br>
+
+                By combining power distribution, timed sensor acquisition,
+                feedback control, video signal timing, and actuator control,
+                the project provides hands-on experience integrating and
+                debugging the electrical and software interfaces of an
+                autonomous vehicle.
+
+                <br><br>
+
+                <strong><span class="highlight-pink">Skills:</span>
+                PSoC 5LP • Embedded C • Power Distribution • Linear Regulators •
+                MOSFET Motor Drivers • PWM • DC Motor Control • Hall-Effect
+                Sensors • Timer Capture • Speed Estimation • Closed-Loop Control •
+                CMOS Camera Integration • Composite Video • LM1881 Sync
+                Separator • Signal Timing • Servo Control • Oscilloscope Testing •
+                Hardware Bring-Up • System Integration
+                </strong>
+            </p>
                     </div>
                 </div>
             </div>

@@ -1323,8 +1323,8 @@ DOCUMENTS PAGE
    DESKTOP / HOVER DEVICES
    ========================= */
 
-@media (hover: hover) and (pointer: fine) {
-
+@media screen and (min-width: 901px) {
+  
   .project-card {
     aspect-ratio: 4 / 3;
     overflow: hidden;
@@ -1477,7 +1477,7 @@ DOCUMENTS PAGE
    TOUCH DEVICES / MOBILE
    ========================= */
 
-@media (hover: none), (pointer: coarse) {
+@media screen and (max-width: 900px) {
 
   .project-card {
     aspect-ratio: auto;
