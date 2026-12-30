@@ -1,23 +1,13 @@
-.projects-page {
-  background: #f7f7fa;
-}
-
 .portfolio {
   max-width: 1120px;
-  margin: 28px auto 60px;
-  padding: 18px;
-  background: #fcfcfd;
-  border: 1px solid #e8e8ec;
-  border-radius: 18px;
+  margin: 50px auto 60px;
+  padding: 0 18px;
   color: #19191d;
 }
 
-.portfolio h1 {
-  font-size: 17px;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #e8e8ec;
+.portfolio .section-title {
+  color: #000;
+  margin-bottom: 4.5rem;
 }
 
 .work {
@@ -111,6 +101,7 @@
 
 @media (max-width: 680px) {
   .portfolio { margin: 14px auto; padding: 10px; }
+  .portfolio .section-title { margin-bottom: 2rem; }
   .work { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .preview { aspect-ratio: 16 / 9; }
   .preview :is(img, video) { object-fit: contain; }
