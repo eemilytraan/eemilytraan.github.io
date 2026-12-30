@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>Robotic Car with Speed Control and Autonomous Navigation | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#robotic-car">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Robotics</small>
+                <h1>Robotic Car with Speed Control and Autonomous Navigation</h1>
+                <p>A camera detects the track line and guides the car’s steering. A separate controller uses wheel-speed measurements to adjust motor power as the car climbs and descends ramps.</p>
+                <ul><li>Embedded C</li><li>PWM</li><li>Feedback control</li></ul>
+            </div>
+            <div class="hero-media"><video controls playsinline preload="metadata" aria-label="Test 33 - Steering and speed control" poster="../images/video/car-01.jpg" src="../images/video/car-01.mp4"></video></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>Our car follows a dark line while regulating its speed. We built and tested those functions separately before putting them on the same PSoC 5LP. The first milestone was holding a steady pace on a ramp. The second was steering from a camera signal while that speed controller remained active.</p>
+                    <p>The final run in Test 33 shows both loops operating together. The earlier clips in the gallery trace the work from continuity checks and open-loop motor tests through the first laps on the track.</p>
+                    <h3>What counted as a successful run</h3>
+                    <p>Our speed target was 4 ft/s. A flat-floor run alone could hide a poor controller because a fixed duty cycle can produce a reasonable speed under a steady load. The ramp changed the load without changing the target. The track then introduced another disturbance as the steering mechanism carried the car through turns.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>Separate batteries supply the motor and control electronics, with a common signal ground. The PSoC drives the motor through a MOSFET using 10 kHz PWM. A Hall-effect sensor detects magnets on the wheel. The interval between pulses gives the firmware a speed estimate that it compares with the target.</p>
+                    <p>For steering, an LM1881 separates timing information from the composite camera signal. A counter resets at each vertical sync and counts line pulses to select line 130. A comparator checks video intensity against a programmable reference. The time to the first dark pixel tells us where the line falls across the image.</p>
+                    <h3>Motor drive and camera timing</h3>
+                    <p>The PSoC drives the MOSFET gate directly, so we considered the resistance specified at a gate voltage the controller could actually supply. The motor winding continues to carry current after the switch opens. We selected an SB10100 Schottky diode to carry that current during the off portion of the PWM cycle.</p>
+                    <p>The camera path uses elapsed time as a position measurement. The selected scan starts at a known instant. A dark edge farther to the right arrives later in the scan. Comparing that time with the centered reference gives a signed steering error without storing an entire video frame. The camera and Hall sensor therefore both produce timing measurements, but one represents position and the other represents rotation speed.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <p>An apparent jump in a down-counting timer caused elapsed-time calculations to wrap. We rebuilt the speed firmware in smaller steps and shortened the interrupt routine. The symptom disappeared, though we never isolated a single cause.</p>
+                    <p>On the track, shadows pushed floor brightness below our detection threshold. UART readings helped us identify the affected areas and lower the reference voltage. The car also overcorrected small steering errors, so we adjusted proportional gain. When the car surged unexpectedly, we traced the low speed estimate to missing Hall pulses.</p>
+                    <h3>Following a surge back to the sensor</h3>
+                    <p>A missed wheel pulse makes the measured interval longer. To the controller, that looks like a slower wheel, which prompts it to increase motor duty cycle. Increasing the gain would amplify the response to that bad sample. Looking at the pulse timing and drive command together helped us separate these bursts from normal compensation on a hill.</p>
+                    <p>The simplified firmware also gave up live XBee tuning. Reprogramming the gains between runs took longer, but it reduced the number of active code paths while we investigated the timer behavior.</p>
+                    <p>We tackled the speed surges by simplifying the firmware so the controller could keep up with wheel pulses. For the steering problem, we checked line timing over UART, lowered the camera reference to 1,224 mV for the lab floor, and tuned the proportional gain to reduce side-to-side oscillation. Test 31 shows how steering responds to the moving line. Test 33 shows both controllers running together on the track.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>I checked the supply rails, motor signal, and duty cycle on the bench before running the car at fixed throttle. Uphill and downhill tests gave us a baseline for tuning feedback. We then compared runs on the flat and ramp as the controller adjusted motor power.</p>
+                    <p>For navigation, we checked the raw camera output and sync signals on the oscilloscope. We verified one selected line per field, moved a printed line across the camera view, and compared UART timing values with steering direction. A 1 MHz timer gave us one-microsecond resolution over a 20 ms servo period. We checked the left, center, and right commands at pulse widths of 1.0, 1.5, and 2.0 ms. We calibrated servo travel before moving from the bench to supervised laps.</p>
+                    <h3>Reading the track telemetry</h3>
+                    <p>In one recorded run the speed and duty-cycle traces changed sharply at about 5, 35, and 65 seconds. The spacing matched repeated passes over the same bump. The smaller speed reductions through turns coincided with increases in duty cycle. A separate drop near 60 seconds lacked the repeating pattern, so we treated a missed pulse as a possible explanation.</p>
+                    <p>Lighting changed between the workbench and the floor. We settled on a comparator reference of 1,224 mV after checking the UART readings on the actual track. This corrected the classification problem in the darker sections. We then tuned the steering response against a more consistent measurement.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>A fixed brightness threshold still makes the car sensitive to changing light. I would compare an adaptive reference against the current setting on the same shaded turns. I would also vary camera angle to measure how much extra reaction time a longer view of the track provides at higher speeds.</p>
+                    <h3>A repeatable comparison</h3>
+                    <p>I would record the selected edge time, wheel interval, steering pulse width, and motor duty cycle against one clock. On successive laps, I could line up those signals at the bump and compare the recovery on the next straight. That would show whether a steering change also affects speed recovery.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <div class="gallery" aria-label="Project media">
+                        <figure><video controls playsinline preload="none" aria-label="Test33: full system · steering plus speed control" poster="../images/video/car-01.jpg" src="../images/video/car-01.mp4"></video><a href="https://drive.google.com/file/d/11ZO03MRkNB7HyWHgDtGBsLM5myYjIImz/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test33: full system · steering plus speed control</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Spe4.jpg" alt="Speed control architecture"><figcaption>Speed control architecture</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Spe2.jpg" alt="Power and drive circuits"><figcaption>Power and drive circuits</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Spe3.jpg" alt="Bench signal trace"><figcaption>Bench signal trace</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Spe1.jpg" alt="Speed telemetry"><figcaption>Speed telemetry</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Nav1.jpg" alt="Camera interface"><figcaption>Camera interface</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Nav3.jpg" alt="Scan line selection"><figcaption>Scan line selection</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Nav6.jpg" alt="Navigation signal timing"><figcaption>Navigation signal timing</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Nav5.jpg" alt="Printed line test"><figcaption>Printed line test</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Nav10.jpg" alt="Navigation telemetry"><figcaption>Navigation telemetry</figcaption></figure>
+                        <figure><video controls muted playsinline preload="none" aria-label="Robotic Car with Speed Control and Autonomous Navigation" src="../images/car.mp4#t=0.01"></video><figcaption>Earlier driving test</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test32: first laps on the leash" src="../images/video/car-02.mp4"></video><a href="https://drive.google.com/file/d/1KQohZsGnQ-iW4kgqNGO1I0QF2GM0I5a0/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test32: first laps on the leash</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test31: steering follows the moving line" src="../images/video/car-03.mp4"></video><a href="https://drive.google.com/file/d/1NkEqdlv0pZindFegzGe_XCiiz2P39HlZ/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test31: steering follows the moving line</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test30: printed-line times over the UART" src="../images/video/car-04.mp4"></video><a href="https://drive.google.com/file/d/1Zdj1Q-eb1xf7kH342-W2SCo3stxECA0Q/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test30: printed-line times over the UART</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test29: one line selected per field" src="../images/video/car-05.mp4"></video><a href="https://drive.google.com/file/d/1piFtNTG4h_ckQWsJXv3gf6FD5RH2Tfer/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test29: one line selected per field</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test28: servo sweep and calibration" src="../images/video/car-06.mp4"></video><a href="https://drive.google.com/file/d/1v-8GU9AeMFmYOMOSBw64-aisPtmiq5Xr/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test28: servo sweep and calibration</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test27: the servo numbers, in PSoC terms" src="../images/video/car-07.mp4"></video><a href="https://drive.google.com/file/d/1VGJWZwqdHRgNJnYodmxFYLD3Y4SqY5zi/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test27: the servo numbers, in PSoC terms</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test26: servo from the AFG on the car’s 6 V rail" src="../images/video/car-08.mp4"></video><a href="https://drive.google.com/file/d/1BBfPD4MxVDhIxvI_iZPoU77NVeqoY-cb/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test26: servo from the AFG on the car’s 6 V rail</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test25: servo from ideal sources, on the breadboard" src="../images/video/car-09.mp4"></video><a href="https://drive.google.com/file/d/1OuvK7ChMVUfPNvVACWtvBhYcJAJuhhrx/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test25: servo from ideal sources, on the breadboard</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test24: the soldered camera board" src="../images/video/car-10.mp4"></video><a href="https://drive.google.com/file/d/1gt_Noft4-KUsFz7EnBxfWAHrm55IlacM/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test24: the soldered camera board</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test23: LM1881 outputs on the scope" src="../images/video/car-11.mp4"></video><a href="https://drive.google.com/file/d/1dQE1Eychfgs96BdMSFh9OisQRpEZYxfL/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test23: LM1881 outputs on the scope</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test22: raw video on the scope" src="../images/video/car-12.mp4"></video><a href="https://drive.google.com/file/d/1ZHqESPVz_0T1LW98HVIKrW72fjNjWBOV/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test22: raw video on the scope</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test21: closed-loop speed control · the full procedure (part 4, down)" src="../images/video/car-13.mp4"></video><a href="https://drive.google.com/file/d/1zFoOHOKr-cyIja0thshcz3fh9ic59UUV/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test21: closed-loop speed control · the full procedure (part 4, down)</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test21: closed-loop speed control · the full procedure (part 3, up)" src="../images/video/car-14.mp4"></video><a href="https://drive.google.com/file/d/134ctS88LQyNqrXhKXBpUDtHsf6wViamx/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test21: closed-loop speed control · the full procedure (part 3, up)</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test21: closed-loop speed control · the full procedure (part 2, flat kp)" src="../images/video/car-15.mp4"></video><a href="https://drive.google.com/file/d/1cPf879NMmVaWxDDxJiDAn5DnkSeurGuG/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test21: closed-loop speed control · the full procedure (part 2, flat kp)</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test21: closed-loop speed control · the full procedure (part 1, flat u0)" src="../images/video/car-16.mp4"></video><a href="https://drive.google.com/file/d/1yQNVQqqCO8CnjLEKbwvhhIHQWPib_1vg/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test21: closed-loop speed control · the full procedure (part 1, flat u0)</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test20: live tuning over the XBee" src="../images/video/car-17.mp4"></video><a href="https://drive.google.com/file/d/1J8R9yP2plyS1qwSKR_lyqgUOdxFZN2nP/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test20: live tuning over the XBee</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test19: speed readout across the range" src="../images/video/car-18.mp4"></video><a href="https://drive.google.com/file/d/1iwnUDA0jR_CULDZvxBtrhiNOrgMoDkrB/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test19: speed readout across the range</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test18: ticks survive the car’s own weight" src="../images/video/car-19.mp4"></video><a href="https://drive.google.com/file/d/1YAYp_Qrh0T0okGJbqGykcb0uS1velxnh/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test18: ticks survive the car’s own weight</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test17: clean ticks on the scope" src="../images/video/car-20.mp4"></video><a href="https://drive.google.com/file/d/1KH9fArtQJR-4sD-Xv8-e_N1oAD7g3ujD/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test17: clean ticks on the scope</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test16: continuity through the Hall harness" src="../images/video/car-21.mp4"></video><a href="https://drive.google.com/file/d/1dAO6VFC0rlGw5pGJAuaP5s_sEaHGevBL/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test16: continuity through the Hall harness</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test15: the Hall board, before the sensor" src="../images/video/car-22.mp4"></video><a href="https://drive.google.com/file/d/1JUU8aOHFaSLNvhG-qm5VLEgF0AAqx-O6/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test15: the Hall board, before the sensor</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test14: breadboard the sensor before you build the board" src="../images/video/car-23.mp4"></video><a href="https://drive.google.com/file/d/1IjHxA52BlRgjp2BikJ8giynF0vs4GoEr/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test14: breadboard the sensor before you build the board</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test13: the same throttle up and down the ramp (part 2, down)" src="../images/video/car-24.mp4"></video><a href="https://drive.google.com/file/d/1Y5vSyXA7cZnscDNSZu07hWPMvaa_vfAr/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test13: the same throttle up and down the ramp (part 2, down)</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test13: the same throttle up and down the ramp (part 1, up)" src="../images/video/car-25.mp4"></video><a href="https://drive.google.com/file/d/1j_1N3NxfBXElKfnGVFJ3tQ7N77Mxt5JC/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test13: the same throttle up and down the ramp (part 1, up)</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test12: timed run on the lab flat" src="../images/video/car-26.mp4"></video><a href="https://drive.google.com/file/d/1cwf8REr-mDanTrbYAXioz5Ja8NzFHH0g/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test12: timed run on the lab flat</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test11: constant PWM on the stand" src="../images/video/car-27.mp4"></video><a href="https://drive.google.com/file/d/1k50btqy5BQ132bmT6kwnCFb37ty_d90W/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test11: constant PWM on the stand</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test10: manual steering" src="../images/video/car-28.mp4"></video><a href="https://drive.google.com/file/d/1Lhv01Tji85sIeioynY9a5ayy2khgjAwj/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test10: manual steering</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test9: closed-box motor sweep from the PSoC" src="../images/video/car-29.mp4"></video><a href="https://drive.google.com/file/d/18lfQofsNu1mDO8KZ9SHQyCE-cP-vuTLq/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test9: closed-box motor sweep from the PSoC</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test8: open-loop motor drive from the AFG" src="../images/video/car-30.mp4"></video><a href="https://drive.google.com/file/d/1hy5XudD2094HVnAE3MCkHUIN9b0LUihW/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test8: open-loop motor drive from the AFG</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test7: regulator board on the bench supply" src="../images/video/car-31.mp4"></video><a href="https://drive.google.com/file/d/17Dt6oKK2LexfX6Kfv-U38spi56kxst50/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test7: regulator board on the bench supply</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test6: prototype on the breadboard first" src="../images/video/car-32.mp4"></video><a href="https://drive.google.com/file/d/1AVc1-bTU-rdumqWjZPnHdzxzJejqOxPy/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test6: prototype on the breadboard first</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test5: continuity through the splices" src="../images/video/car-33.mp4"></video><a href="https://drive.google.com/file/d/1QI8FUNPiJVhZCKFIP8b5AlGVNmPbHr44/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test5: continuity through the splices</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test4: switched 9.6 V, end to end" src="../images/video/car-34.mp4"></video><a href="https://drive.google.com/file/d/12ayUIx91lNSsPCiHX9IRyk0-M4lvFjHp/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test4: switched 9.6 V, end to end</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test3: switch continuity through the joints" src="../images/video/car-35.mp4"></video><a href="https://drive.google.com/file/d/18wOtdDRxyLK8vWVfz6hjEReWXmnzxR5P/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test3: switch continuity through the joints</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test2: switched 7.2 V" src="../images/video/car-36.mp4"></video><a href="https://drive.google.com/file/d/1JzBatPSz36cxJUbW5o2xrkyntpGVqxil/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test2: switched 7.2 V</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Test1: motor-switch continuity" src="../images/video/car-37.mp4"></video><a href="https://drive.google.com/file/d/1uGh-lExHlleHllURreFYlJxQG83X4qT7/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Test1: motor-switch continuity</figcaption></figure>
+                    </div>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>PSoC 5LP</li><li>Embedded C</li><li>PID tuning</li><li>UART telemetry</li><li>Power Distribution</li><li>Linear Regulators</li><li>MOSFET Motor Drivers</li><li>PWM</li><li>DC Motor Control</li><li>Hall-Effect Sensors</li><li>Timer Capture</li><li>Speed Estimation</li><li>Closed-Loop Control</li><li>CMOS Camera Integration</li><li>Composite Video</li><li>LM1881 Sync Separator</li><li>Signal Timing</li><li>Servo Control</li><li>Oscilloscope Testing</li><li>Hardware Bring-Up</li><li>System Integration</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#robotic-car">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

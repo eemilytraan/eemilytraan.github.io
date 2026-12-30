@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>Haptic Feedback Robotic Hand with Glove Control | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#robotic-hand">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Robotics</small>
+                <h1>Haptic Feedback Robotic Hand with Glove Control</h1>
+                <p>A sensor glove translates individual finger movements into motion in a tendon-driven robotic hand. When a robotic fingertip touches an object, the corresponding finger on the glove vibrates.</p>
+                <ul><li>Haptics</li><li>Glove control</li><li>Robotics</li></ul>
+            </div>
+            <div class="hero-media"><video controls muted playsinline preload="metadata" aria-label="Haptic Feedback Robotic Hand with Glove Control" src="../images/robot-hand.mp4#t=0.01"></video></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>I built a wearable glove that lets a person move a robotic hand and feel which robotic fingertip touches an object. Each finger has its own path for movement and feedback.</p>
+                    <p>The simplest test was to bend one finger, watch the matching robotic finger curl, and touch its fingertip. The glove should vibrate on that finger alone. Repeating the test across the hand checked both directions of the interface.</p>
+                    <h3>What the wearer can feel</h3>
+                    <p>Closing a robotic finger tells the wearer where they asked the finger to go. It says little about whether the finger reached an object. The fingertip sensor supplies that second piece of information. A wearer can keep the same bend in the glove and still feel the moment an object touches the robotic finger.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>Five flex sensors measure finger bend. An Arduino Mega reads those signals and drives five servos that pull the hand’s tendons. Force-sensitive resistors on the robotic fingertips send contact information back to the glove.</p>
+                    <p>Each finger has its own calibration range. The controller maps a reading between the straight and fully bent positions to a servo angle. The servo pulls a braided tendon through the finger. A second signal path carries contact information from the fingertip back to a small vibration motor.</p>
+                    <h3>Following one finger through the circuit</h3>
+                    <p>For the index finger, the Arduino reads an analog voltage from the flex sensor and converts it to a position within that finger’s calibrated range. The PCA9685 provides a pulse output for the matching servo. As the servo winds in the line, the finger curls. Elastic bands straighten the finger when the line goes slack.</p>
+                    <p>The force-sensitive resistor has a separate analog input. Crossing the contact threshold activates the vibration channel for the same finger. Keeping the two measurements separate lets the hand report contact even when the wearer has stopped changing the command.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <p>The wearer needs to distinguish contact at the index finger from contact at the thumb, even when several fingers move together. That made the mapping between each sensor, tendon, and vibration motor central to the design.</p>
+                    <p>An off-center tendon pulled a finger sideways. We moved the guides toward the center and aligned the pull with the finger axis. We also saw power instability when the servos moved together. A dedicated supply and added capacitance on the servo rail addressed that problem.</p>
+                    <h3>Separating friction from noisy commands</h3>
+                    <p>The first fingers could close but did not reliably reopen. Releasing a tendon removes the pulling force without providing a restoring force. Elastic return bands addressed that mechanical problem. A different symptom appeared when the glove stayed still and the servo continued making small corrections. The bend readings fluctuated, so we smoothed the input before mapping it to a command.</p>
+                    <p>We checked the result one finger at a time. Bending a finger moved the corresponding robotic finger proportionally. Touching its fingertip activated the matching vibration motor on the glove. The serial monitor showed the bend reading, commanded angle, contact reading, and vibration output together, so we could follow each command through the entire loop.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>I paired each flex sensor with its corresponding servo. When a fingertip detects contact, the Arduino activates the matching vibration motor on the glove and sends the contact reading to a computer over a serial connection.</p>
+                    <p>We recorded flex readings at both endpoints and applied a weighted average to reduce jitter. For touch detection, we compared readings with no contact, a light touch, and a firmer grasp. The serial monitor showed raw bend, commanded angle, touch reading, and vibration output together, which let us check each stage independently.</p>
+                    <h3>Using the serial trace as a diagnostic</h3>
+                    <p>The four fields in the serial capture follow the signal from the wearer to the object and back. F_raw is the bend reading, F_ang is the requested servo angle, T_raw is the contact reading, and VIB is the vibration command. If F_ang changes while the joint stays still, the tendon and servo become the next places to inspect. If T_raw rises but VIB stays low, the threshold logic is the more useful place to look.</p>
+                    <p>The tests showed proportional finger movement and distinct readings for an unloaded fingertip, a light touch, and a firmer grasp. We used that separation to detect contact. The raw readings do not establish a calibrated grip force.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>I would compare contact readings across fingers and test whether different vibration strengths help a wearer distinguish a light touch from a firm grip.</p>
+                    <p>For that comparison, I would hold the finger position constant and vary contact pressure. That would help distinguish changes in the force sensor from movement of the tendon.</p>
+                    <h3>Reducing the wiring burden</h3>
+                    <p>A custom board could group the connections for each finger and label the matching sensor and motor channels. I would repeat the single-finger test after each connection, then close several fingers together to check whether the power supply remains stable under simultaneous motion.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <div class="gallery" aria-label="Project media">
+                        <figure><video controls muted playsinline preload="none" aria-label="Haptic Feedback Robotic Hand with Glove Control" src="../images/robot-hand.mp4#t=0.01"></video><figcaption>Glove control and robotic finger movement</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/203-1-0.jpg" alt="Design reference from the project notes · Finger joints"><figcaption>Design reference from the project notes · Finger joints</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/203-1-1.jpg" alt="Design reference from the project notes · Glove sensors"><figcaption>Design reference from the project notes · Glove sensors</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/203-11-1.jpg" alt="System diagram"><figcaption>System diagram</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/203-13-0.jpg" alt="Serial monitor readings"><figcaption>Serial monitor readings</figcaption></figure>
+                    </div>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>Arduino Mega</li><li>Flex Sensors</li><li>FSRs</li><li>Servo Motors</li><li>Haptic Feedback</li><li>Embedded Systems</li><li>Sensor Integration</li><li>Motor Control</li><li>Serial Communication</li><li>Closed-Loop Control</li><li>Human-Machine Interfaces</li><li>CAD (Onshape)</li><li>3D Printing</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#robotic-hand">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

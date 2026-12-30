@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>16-Bit Microprocessor & FPGA Implementation | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#punc">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Computer architecture</small>
+                <h1>16-Bit Microprocessor & FPGA Implementation</h1>
+                <p>PUnC is a 16-bit processor designed in Verilog and implemented on an FPGA. It executes a subset of LC-3 instructions, demonstrated by an assembly program that computes the least common multiple of two integers.</p>
+                <ul><li>Digital logic</li><li>FPGA</li><li>Processor design</li></ul>
+            </div>
+            <div class="hero-media"><img src="../images/punc.png" alt="16-Bit Microprocessor & FPGA Implementation"></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>Our team built PUnC, a 16-bit stored-program processor, and ran it on a Basys3 board. For the final demonstration, we wrote an LC-3 assembly program that calculates the least common multiple of two integers.</p>
+                    <p>The demonstration exercised several instructions in sequence. The program advanced candidate multiples with repeated addition, compared them by subtraction, and branched until the two values agreed. That made a visible arithmetic result depend on correct control flow.</p>
+                    <h3>Why we chose a least-common-multiple program</h3>
+                    <p>A single arithmetic instruction can succeed even when the processor cannot run a loop. Finding a common multiple requires the machine to retain two running values, compare them, decide which one to advance, and return to the comparison. The answer gives us a clear end condition, while the intermediate values tell us how the processor reached it.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>A finite-state controller sequences instruction fetch, decode, and execution. The datapath connects the program counter, instruction register, register file, memory, and arithmetic logic unit. Condition codes determine when a branch changes the program counter.</p>
+                    <p>During fetch, the program counter selects an instruction in memory. The instruction register holds it while the controller decodes the operation. Multiplexers select operands and destinations so arithmetic, loads, stores, and subroutine calls can share hardware.</p>
+                    <h3>How an instruction travels through the datapath</h3>
+                    <p>Consider a register addition. The instruction identifies the source registers, the register file supplies their values, and the ALU produces the sum. The controller selects the ALU output for write-back and enables the destination register. The result also determines whether the next conditional instruction sees a negative, zero, or positive value.</p>
+                    <p>A store uses some of the same hardware for a different purpose. The ALU forms an address, but the value going to memory comes from a register. The controller needs to enable the memory write while leaving the register file unchanged. That difference is easy to see in a control trace even when the two instructions produce the same number at the ALU output.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <h3>Keeping addresses and data separate</h3>
+                    <p>An indirect load reads memory twice. The first word tells the processor where to look. The second is the value the program needs. Both are valid 16-bit words, so seeing a register change would tell us very little about whether the instruction worked.</p>
+                    <p>We used the finite-state controller to sequence the two accesses. The datapath uses the first result as the address for the second read, and the destination register takes the second result. Instruction-level Verilog testbenches let us check intermediate values before moving to the FPGA.</p>
+                    <h3>Tracing a wrong turn in a program</h3>
+                    <p>An arithmetic instruction can produce the right number but leave the wrong condition codes. The first visible symptom may come one instruction later, when a branch goes to the wrong address. We exposed the program counter, registers, and memory through the Basys3 controls and display so we could follow execution on the board.</p>
+                    <p>Our least-common-multiple program exercised those operations together. Each pass advanced one candidate, compared the pair, and branched again until the candidates matched. Running it on the FPGA gave us an end-to-end check of arithmetic, register updates, and conditional control flow.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>We verified the Verilog design with instruction-level testbenches and used Vivado to program the Artix-7 FPGA. Switches, LEDs, buttons, and a seven-segment display let us inspect registers, memory, and the program counter as our demonstration ran.</p>
+                    <p>On the Basys3 board, the four-digit seven-segment display gave us a way to inspect a full 16-bit value in hexadecimal. We could follow the program counter through the loop and inspect the registers holding the two candidate multiples.</p>
+                    <h3>A worked trace for inputs 6 and 8</h3>
+                    <p>The candidate multiples begin at 6 and 8. Advancing the smaller candidate produces 12 and 8, then 12 and 16, then 18 and 16. The next two additions bring the pair to 18 and 24 and finally 24 and 24. At equality, subtraction yields zero and the program should exit the loop.</p>
+                    <p>This example gives three useful checkpoints on the board. The original operands must remain available for repeated addition, only one candidate should change on each pass, and the program counter should leave the loop on equality. The switches and display make those checks possible without observing every internal wire.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>I would automate comparisons between simulation traces and expected register values, starting with indirect memory operations and subroutine returns.</p>
+                    <p>I would include short programs that exercise a taken branch, an untaken branch, and a return to the instruction immediately after a call. Each trace would identify the first cycle where the observed state diverges.</p>
+                    <h3>Extending verification beyond the final answer</h3>
+                    <p>I would add cases where the inputs are already equal and where one divides the other. The first should exit at the initial comparison. The second should advance only one candidate before reaching equality. Both make an unnecessary write or incorrect branch easier to locate than a long general case.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <figure><img loading="lazy" src="../images/punc.png" alt="16-Bit Microprocessor & FPGA Implementation"><figcaption>PUnC processor implementation</figcaption></figure>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>Verilog</li><li>Xilinx Vivado</li><li>FPGA Development</li><li>Xilinx Artix-7</li><li>Digilent Basys3</li><li>RTL Design</li><li>Digital Logic Design</li><li>Computer Architecture</li><li>Microprocessor Design</li><li>Datapath Design</li><li>Finite State Machines (FSMs)</li><li>LC-3 Assembly</li><li>Instruction Set Architecture (ISA)</li><li>ALU Design</li><li>Register Files</li><li>Memory Architecture</li><li>Control Logic</li><li>Multiplexers</li><li>FPGA Synthesis</li><li>Implementation</li><li>Bitstream Generation</li><li>Hardware Programming</li><li>Hardware Simulation</li><li>Testbenches</li><li>Digital Hardware Debugging</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#punc">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

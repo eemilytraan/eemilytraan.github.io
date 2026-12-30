@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>Simon — FPGA Memory Game | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#simon">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Digital systems</small>
+                <h1>Simon — FPGA Memory Game</h1>
+                <p>In this two-player FPGA game, players extend a sequence of four-bit patterns and reproduce it using switches. The hardware stores each pattern, plays the sequence on LEDs, and checks each response in order.</p>
+                <ul><li>FPGA</li><li>RTL</li><li>Game logic</li></ul>
+            </div>
+            <div class="hero-media"><img src="../images/simon.png" alt="Simon — FPGA Memory Game"></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>We built a two-player memory game in Verilog. Players take turns adding a four-bit pattern, watching the sequence on LEDs, and reproducing it with switches.</p>
+                    <p>Each round makes the previous sequence one entry longer. A player has to remember the order as well as the individual four-bit patterns. That distinction shaped the way we separated storage from the rules of the game.</p>
+                    <h3>What one round asks of the hardware</h3>
+                    <p>Imagine the stored sequence is 0011 followed by 1000. A player adds 0101. The hardware must preserve both earlier entries, display all three patterns in order, then accept a fresh three-entry response. A response that contains all three values in the wrong order still loses. That makes the address just as important as the four bits at that address.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>The controller moves through four states called input, playback, repeat, and done. A 64-entry memory stores the patterns. Counters track the sequence position, and comparators check each response against the stored value.</p>
+                    <p>The write position marks where the next entry belongs. Playback starts at the beginning of memory and advances toward the newest entry. Repeat mode traverses the same addresses again, this time comparing the player’s switches with the expected pattern.</p>
+                    <h3>Separating sequence length from position</h3>
+                    <p>The memory holds 64 four-bit words, or 256 bits of pattern data. Six address bits select locations 0 through 63. The address identifies the word being used right now. The length describes how much of the sequence belongs to the round. Returning the read position to zero for playback must preserve that length.</p>
+                    <p>The finite-state controller changes the role of the datapath. During input the selected pattern can enter memory. During playback the selected word drives the LEDs. During repeat the same word becomes the reference for a comparison. The done state preserves the outcome instead of accepting another entry.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <p>A pushbutton can produce several electrical transitions in one press. In a game where each press advances the sequence, an extra transition can skip a pattern or register the same response twice.</p>
+                    <p>The last entry is a particularly important boundary. The controller has to check the response before it can declare a round complete. Advancing the address too early would compare the response with a location outside the current sequence.</p>
+                    <h3>One press, one accepted action</h3>
+                    <p>The switches and button serve different purposes. A player needs time to arrange the switch pattern, and the button tells the machine when to accept it. If a bouncing contact generates two advances, a correct response at one address can immediately become an incorrect response at the next. The player would see a loss even though the pattern comparator worked correctly.</p>
+                    <p>We used a debounce module driven by the 50 MHz system clock to turn each press into one clean advance. That let players arrange the switches before committing an answer.</p>
+                    <p>We also kept sequence length separate from the read position. After playback, the controller returned to the first address while preserving the round length. In repeat mode it checked the current response before deciding whether to advance or end the round. We verified playback order, correct and incorrect responses, and game-ending conditions in Verilog testbenches before playing on the FPGA.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>We used a 50 MHz clock to debounce the button. Testbenches covered resets, invalid inputs, playback order, mismatches, and game endings. We then deployed the design to an Artix-7 FPGA and mapped the controls to physical switches and LEDs.</p>
+                    <p>We checked memory reads and writes separately before simulating complete rounds. At system level, we tested whether reset cleared the game state, whether an illegal input advanced play, and whether an incorrect pattern ended the game at the right point.</p>
+                    <h3>Testing the first and last comparisons</h3>
+                    <p>The modular tests isolated the memory and comparison logic. A system-level run then exercised the transition from the last displayed word back to the first expected response. That transition is easy to miss if the test sequence contains only one entry.</p>
+                    <p>In the example above, the correct first response is 0011 even though the LEDs most recently displayed 0101. A mismatch on the final 0101 should still end the game. Those cases distinguish a stale read position from a controller that declares success one step early.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>I would add timed playback so players could watch the whole sequence at a selected speed without stepping through it manually.</p>
+                    <p>I would keep the manual step mode for debugging. Comparing that mode with automatic playback would make timing problems easier to separate from errors in sequence storage.</p>
+                    <h3>What I would test at capacity</h3>
+                    <p>I would exercise the last legal address with a unique pattern and check the following state transition. A six-bit counter rolls from 63 to zero. The test should establish that the game handles a full sequence deliberately before an increment can overwrite the first entry.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <figure><img loading="lazy" src="../images/simon.png" alt="Simon — FPGA Memory Game"><figcaption>Simon game on the FPGA</figcaption></figure>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>Verilog</li><li>Xilinx Vivado</li><li>FPGA Development</li><li>Xilinx Artix-7</li><li>RTL Design</li><li>Digital Logic Design</li><li>Datapath Design</li><li>Finite State Machines (FSMs)</li><li>High-Level State Machines (HLSMs)</li><li>Memory Architecture</li><li>Registers & Counters</li><li>Comparator Logic</li><li>Control Logic</li><li>Sequential Logic</li><li>Synchronous Systems</li><li>Hardware Simulation</li><li>Testbenches</li><li>FPGA Synthesis</li><li>FPGA Implementation</li><li>Hardware Debugging</li><li>Button Debouncing</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#simon">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

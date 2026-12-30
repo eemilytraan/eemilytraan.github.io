@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>EchoMod — Subdermal Ultrasonic Echolocation System | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#echomod">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Concept design</small>
+                <h1>EchoMod — Subdermal Ultrasonic Echolocation System</h1>
+                <p>EchoMod is a proposed sensory device that combines ultrasonic echoes with head-motion data to estimate obstacle distance and direction. The design would convey that information through bone conduction.</p>
+                <ul><li>Ultrasound</li><li>Sensing</li><li>Engineering analysis</li></ul>
+            </div>
+            <div class="hero-media"><img src="../images/echomod.png" alt="EchoMod — Subdermal Ultrasonic Echolocation System"></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>EchoMod is a concept for translating ultrasonic echoes into spatial cues through bone conduction. I explored how a person might sense the direction and distance of nearby obstacles while moving.</p>
+                    <p>The question behind the concept was how to communicate a change in the environment without asking the user to interpret a raw echo. I considered three pieces of information separately. How far away is the object, where is it, and is the gap closing?</p>
+                    <h3>The difference between an echo and a useful cue</h3>
+                    <p>Consider a person turning toward a doorway. The nearest return might come from the frame, a wall farther away, or an object moving through the opening. A distance value alone cannot distinguish those situations. EchoMod explores whether a sequence of returns, interpreted alongside head movement, could convey enough information to make the opening perceptible.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>The proposed design combines a PZT MEMS transducer array with an inertial sensor that tracks head motion. A processing unit near the mastoid would interpret the echoes and send cues to a bone-anchored hearing interface.</p>
+                    <p>The proposed array would send a pulse and record its return. The time of flight provides a range estimate, while differences across the array provide directional information. The inertial measurement would give those observations a reference as the head turns.</p>
+                    <h3>Reading the concept drawing</h3>
+                    <p>The drawing places the forward array at the forehead, the inertial reference near the head, and the processing and hearing interfaces behind the ear. The dashed connections show the relationship between sensing at the front and feedback at the side. The illustration represents a proposed arrangement. It does not establish that the components can fit or operate together in that form.</p>
+                    <p>The signal crosses several representations. The array produces a set of timed returns. Processing would turn those returns into estimates of range and direction. A separate encoding stage would decide how those estimates change the cue. Keeping the stages distinct allows a simulation to test one assumption at a time.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <h3>Separating head movement from obstacle movement</h3>
+                    <p>When a person turns toward a wall, echoes move across the sensor array even though the wall stays still. If the system treated every shift as a moving obstacle, it could give the wearer a misleading cue.</p>
+                    <p>I addressed this in the concept by pairing the ultrasonic array with an inertial sensor. The processor would associate each return with the orientation of the head when the pulse was measured. Comparing successive observations in a common frame would help distinguish a change in viewpoint from motion in the scene.</p>
+                    <h3>Where the concept still needs testing</h3>
+                    <p>A nearby angled surface can return a weaker echo than a distant wall. Tracking head orientation alone cannot tell the processor which return to follow. I would test this in simulation by varying the angle of the closer surface while holding both distances fixed. A jump to the farther wall would reveal when the estimate loses the nearer object. This part of the design remains unverified.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>My work focused on feasibility. I mapped the path from transmitting a pulse to estimating obstacle motion and encoding feedback. I also evaluated acoustic impedance matching, wireless power, and mechanical reliability at the concept stage.</p>
+                    <p>I separated the analysis into the acoustic path, the processing and power budget, and the feedback interface. The resulting design is a conceptual architecture. I have no implanted-device performance or human-use results to report.</p>
+                    <h3>How I organized the feasibility analysis</h3>
+                    <p>I followed the information through the proposed system and asked what could be lost at each step. At the acoustic interface, the issue is how much of the transmitted energy returns as a usable signal. During processing, the question is whether the system can associate successive returns with the same object. At the output, it is whether different scenes produce distinguishable cues.</p>
+                    <p>These questions interact with power consumption and heat. More frequent measurements would create more opportunities to update the scene, while also increasing the processing workload. The concept leaves that tradeoff open pending measurements.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>A next step would be to simulate a stationary obstacle and a moving sensor to see how accurately the proposed system could separate head motion from obstacle motion.</p>
+                    <p>A second simulation could hold the sensor still and move the obstacle through the same apparent angles. Comparing the two estimated paths would show where the motion model needs more information.</p>
+                    <h3>A simulation with a known answer</h3>
+                    <p>I would start with one flat surface at a known distance and introduce a second reflector only after the single-surface estimate is consistent. For each run I would compare the predicted range and bearing with the known geometry and count how often the estimate switches to the wrong surface.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <div class="gallery" aria-label="EchoMod presentation diagrams">
+                        <figure>
+                            <img loading="lazy" src="../images/media/echomod-system.png" alt="Ultrasonic sensing, motion tracking and bone-conduction feedback in the proposed EchoMod system.">
+                            <figcaption>ECE451 · Slide 8 · System overview</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="../images/media/echomod-array.png" alt="Cross section of the proposed ultrasonic transducer and its material layers.">
+                            <figcaption>ECE451 · Slide 10 · Forehead array</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="../images/media/echomod-processing.png" alt="The complete signal path from the ultrasonic array and motion sensor to the left and right audio channels.">
+                            <figcaption>ECE451 · Slide 15 · Signal processing</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="../images/media/echomod-tracking.png" alt="The forehead unit combines directional sensing and motion data to track objects and describe the scene.">
+                            <figcaption>ECE451 · Slide 16 · Object tracking</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="../images/media/echomod-decoding.png" alt="The mastoid processor maps scene data to left and right bone-conduction signals.">
+                            <figcaption>ECE451 · Slide 17 · Spatial audio</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="../images/media/echomod-scanning.png" alt="The proposed feedback loop updates the scene as the wearer turns their head.">
+                            <figcaption>ECE451 · Slide 18 · Head scanning</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="../images/media/echomod-alert.png" alt="An approaching object triggers a separate alert that bypasses routine scene processing.">
+                            <figcaption>ECE451 · Slide 19 · Collision alerts</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="../images/media/echomod-mapping.png" alt="Proposed feedback loop for adjusting the signal mapping using recorded neural responses.">
+                            <figcaption>ECE451 · Slide 20 · Adaptive encoding</figcaption>
+                        </figure>
+                        <figure><img loading="lazy" src="../images/echomod.png" alt="EchoMod — Subdermal Ultrasonic Echolocation System"><figcaption>EchoMod concept illustration</figcaption></figure>
+                    </div>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>Biomedical Device Design</li><li>Ultrasonic Sensing</li><li>PZT MEMS / PMUTs</li><li>Piezoelectric Transducers</li><li>IMU Sensing</li><li>Signal Processing</li><li>Sensor Fusion</li><li>Closed-Loop Systems</li><li>Bone-Conduction Interfaces</li><li>Wireless Power Transfer</li><li>Li-Ion Power Systems</li><li>Acoustic Impedance Matching</li><li>Thermal Analysis</li><li>Biocompatibility</li><li>Implantable Electronics</li><li>Engineering Feasibility Analysis</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#echomod">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

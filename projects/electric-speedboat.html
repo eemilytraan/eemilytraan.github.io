@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>Manned Electric Speedboat | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#electric-speedboat">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Electric vehicles</small>
+                <h1>Manned Electric Speedboat</h1>
+                <p>Princeton’s electric race boat uses onboard telemetry to monitor propulsion performance in real time. The boat won the five-mile Manned Planing Division at the 2026 Promoting Electric Propulsion competition in 12 minutes and 34 seconds.</p>
+                <ul><li>Electrical integration</li><li>Embedded systems</li><li>Testing</li></ul>
+            </div>
+            <div class="hero-media"><img src="../images/pes.png" alt="Manned Electric Speedboat"></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>I worked on the electrical team for Princeton Electric Speedboating’s manned race boat. At the 2026 Promoting Electric Propulsion competition, our boat placed first in the five-mile Manned Planing Division. We finished in 12 minutes and 34 seconds and earned 94.0 points.</p>
+                    <h3>What I owned on the team</h3>
+                    <p>I worked on the electrical side of a boat built by students across several disciplines. My main area was telemetry. I also contributed to circuit-board layout, hands-on assembly, and testing. Following a piece of work from a drawing to the boat gave me a much clearer sense of how the decisions I made at a computer affected the people assembling the hardware.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>My work connected three parts of the project. I contributed to the electronics, helped assemble hardware, and participated in testing with the rest of the team. Moving between those roles gave me a view of how an individual contribution fits into the finished boat.</p>
+                    <h3>Where the electrical work meets the rest of the boat</h3>
+                    <p>The electrical team works with both physical hardware and information about the boat. On the hardware side, a drawing has to describe something that another person can assemble. On the monitoring side, an observation needs enough context for a teammate to understand what was happening when it was recorded. My role took me across both sides of that handoff.</p>
+                    <p>The team photograph below shows the scale of the finished project. My individual work occupied a small part of the boat, but I depended on people working on other parts of the system to put my observations in context.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <h3>Making the layout practical to assemble</h3>
+                    <p>A part could look easy to reach in a board drawing and become difficult to solder once neighboring parts were in place. I ran into that difference when reviewing the layout for hand assembly.</p>
+                    <p>I checked the component drawings against the board footprints and identified parts that were too small to handle comfortably. I revised the layout with assembly access in mind. When I discussed a crowded area with teammates, I explained which task was difficult and where a tool needed room.</p>
+                    <h3>Checking the changes at the bench</h3>
+                    <p>After fabrication, I helped hand-solder the board and rework small components. Working on the physical assembly let me check the access I had been judging from the drawings. I then helped the team bring up and test the assembled hardware. Following the board through those steps gave me a practical way to evaluate my layout decisions.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>I reviewed drawings and component documentation, helped revise layouts, and assembled hardware by hand. During testing, I worked with teammates to describe what we observed and check the results of our changes.</p>
+                    <p>The race was a team result. My contribution was the work between design review and testing, especially following a change from the drawing through assembly to the finished hardware.</p>
+                    <h3>My work at the bench</h3>
+                    <p>I moved between documentation, layout work, and hand assembly. Reviewing component drawings helped me connect the symbols and outlines on screen with the parts I was handling. Soldering and reworking small parts gave me direct feedback on how practical those drawings were to assemble.</p>
+                    <p>Testing asked for a different kind of precision. A teammate needed to be able to distinguish what I saw from what I thought had caused it. I found it useful to describe the observation first and leave an explanation open until we could check it together.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>I want to make that experience easier to pass along to new members. A short design review exercise using a practice assembly could give students experience reading drawings, checking fit, and explaining what they observed during a test.</p>
+                    <h3>What I would include in a practice review</h3>
+                    <p>I would give a new member a sample drawing and an unrelated practice board, then ask them to explain one discrepancy in plain language. The goal would be to leave the next person with a clear question they could investigate independently.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <figure><img loading="lazy" src="../images/pes.png" alt="Manned Electric Speedboat"><figcaption>Princeton Electric Speedboating project</figcaption></figure>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>Team collaboration</li><li>Design review</li><li>Electrical integration</li><li>Prototyping</li><li>Assembly</li><li>Testing</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#electric-speedboat">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

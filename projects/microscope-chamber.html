@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>Microscope Environmental Control Chamber | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#microscope-chamber">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Instrumentation</small>
+                <h1>Microscope Environmental Control Chamber</h1>
+                <p>A low-profile chamber surrounds the microscope stage to stabilize conditions during extended imaging. The original prototype regulated CO₂ near 5%, and the revised prototype independently controlled humidity near 90% in room-temperature tests.</p>
+                <ul><li>Arduino</li><li>Sensors</li><li>Closed-loop control</li></ul>
+            </div>
+            <div class="hero-media"><img src="../images/media/398-28-0.jpg" alt="Microscope Environmental Control Chamber"></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>I designed a low-profile enclosure for long microscope imaging sessions in Princeton’s Fu Lab. The central constraint was physical. The stage needed room for a sample holder and an unobstructed optical path, while the supporting electronics and tubing needed to stay accessible.</p>
+                    <p>My first design combined several functions around a single enclosure. The revised assembly separates the imaging area from the auxiliary hardware. The photos below show both generations and the change in how the electronics fit around the stage.</p>
+                    <h3>What changed between builds</h3>
+                    <p>The first prototype established how much space the microscope could spare. In the early bench photos, the enclosure sits at one end of a network of wires and tubing. In the revised build, the gasket follows the perimeter of the viewing window, and the auxiliary compartment sits beside it. That layout preserves a clear line of sight through the sample area while giving me access to the electronics from above.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>The revised assembly pairs a gasketed imaging enclosure with an auxiliary compartment. The frame leaves a clear window through the center. The separate compartment gives the control wiring and serviceable components a place outside that window.</p>
+                    <p>An Arduino reads the sensors and coordinates the actuators. Separate feedback paths let me evaluate the response of each subsystem. The electronics include a regulated low-voltage supply for control circuitry and a separate power path for switched loads.</p>
+                    <h3>Reading the KiCad schematic</h3>
+                    <p>Below shows the Arduino Uno at the center of the circuit. The SHT31 sends digital readings over the two-wire I²C bus. The MH-Z16 uses a separate UART connection. The resistor pair on the transmit path adapts the Arduino’s logic level for the sensor input. Separating the interfaces lets the software identify which instrument produced each reading.</p>
+                    <p>The right side of the drawing follows power from the 12 V input to the regulator and switched load. The relay separates the command signal from the current through the solenoid. The diode across the coil gives that current a path when the contacts open. Temperature regulation remains with the existing Okolab system, so the temperature reading in my logs provides context for the measurements.</p>
+                    <figure>
+                        <img loading="lazy" src="../images/media/chamber-kicad.png" alt="KiCad schematic showing Arduino Uno connections to the SHT31, MH-Z16, relay, regulator and transducer interface">
+                        <figcaption>KiCad schematic of the chamber control circuit</figcaption>
+                    </figure>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <h3>Accounting for a delayed response</h3>
+                    <p>The humidity reading kept rising after the actuator switched off. In a transient test, the signal took 32.5 seconds to rise from 10% to 90% of its final change and reached its peak 62.5 seconds after the start. Judging the effect of a command at switch-off missed part of the response.</p>
+                    <p>I aligned the actuator commands with the sensor trace so I could see how much of the rise occurred after each command ended. Over seven revisions, I moved to an adaptive pulse-based controller. In the final room-temperature trial, the mean was 89.59% relative humidity against a 90% reference, with a standard deviation of 0.26 percentage points. That result describes the bench trial only.</p>
+                    <h3>Keeping the microscope accessible</h3>
+                    <p>The first layout left the wiring, tubing, and sample holder competing for space around the stage. I separated the imaging frame from the auxiliary compartment and routed connections away from the central window. The revised assembly let me inspect the electronics without moving the frame or blocking the optical path. The early and revised builds are shown together in Media.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <h3>ECE299 · CO₂ control in the original prototype</h3>
+                    <p>I tested the first enclosure on the bench before mounting it on the microscope. Across repeated runs lasting tens of minutes, the sampled CO₂ concentration stayed around <strong>4.8–5.2% during stable operation</strong>. That put the readings within about 0.2 percentage points of the 5% target.</p>
+                    <p>Startup was the toughest part of the test. The concentration briefly reached about 6.0% in some runs. After startup or a disturbance, the controller typically brought the reading back into the target band in <strong>5–15 seconds</strong>. The trace below shows both the early overshoot and the subsequent recovery.</p>
+                    <figure><img loading="lazy" src="../images/media/ece299-co2.png" alt="CO₂ peaks near 6% and returns to the shaded 4.8–5.2% band around the 5% target."><figcaption>ECE299 · Figure 4.2 · CO₂ recovery after startup</figcaption></figure>
+                    <p>Across those trials, I observed no persistent failures in sensing, communication, relay switching, or pump operation. The external sampling loop measured one stream of air, so the result describes that stream. I did not measure how uniform the concentration was across the enclosure.</p>
+                    <h3>ECE398 · Independent humidity control in the revised prototype</h3>
+                    <p>The first build established CO₂ regulation, but I had no equivalent measure of humidity stability. I redesigned the enclosure and evaluated seven humidity controller revisions over 86.25 minutes of recorded testing at 23.3–23.6 °C. The first trace shows a repeating rise and fall near 72% RH. By the sixth revision, the readings climbed into the upper 80s.</p>
+                    <figure><img loading="lazy" src="../images/media/ece398-humidity-revisions.png" alt="Six successive trials show the humidity response moving closer to 90% over successive revisions."><figcaption>ECE398 · Figure 5.3 · Humidity controller revisions 1–6</figcaption></figure>
+                    <p>The seventh controller first reached 90% relative humidity at <strong>7.54 minutes</strong>. During regulation, the mean was <strong>89.59% RH</strong> with a standard deviation of <strong>0.26 percentage points</strong>. The readings clustered tightly around a mean 0.41 percentage points below the target.</p>
+                    <figure><img loading="lazy" src="../images/media/ece398-humidity-final.png" alt="The final trace first reaches 90% relative humidity at 7.54 minutes and then stays close to the reference."><figcaption>ECE398 · Figure 5.3 · Final humidity controller, revision 7</figcaption></figure>
+                    <h3>What the two studies established</h3>
+                    <p>The original prototype recovered from CO₂ disturbances, and the revised prototype held humidity close to its reference at room temperature. I also confirmed that the revised CO₂ sensor responded to a change in air composition. Its readings rose from 393–394 ppm in ambient air to 758 ppm during the response check. That check verified sensor response only. Repeating the original CO₂ regulation test on the revised hardware and demonstrating both functions together over longer runs remain open tasks.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>I would extend the reliability measurements and build a single interface that records sensor readings and actuator states on the same timeline. That would make it easier to tell whether a change in the trace came from a control decision, a component interruption, or a measurement gap.</p>
+                    <h3>Making the next test easier to interpret</h3>
+                    <p>I would give each record a timestamp, controller revision, sensor status, and commanded output. The interface should distinguish a new reading from the last valid value. Otherwise a communication interruption could produce an apparently flat trace that looks like excellent regulation.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <div class="gallery" aria-label="Project media">
+                        <figure><img loading="lazy" src="../images/media/398-28-0.jpg" alt="Revised imaging chamber and external electronics"><figcaption>Revised imaging chamber and external electronics</figcaption></figure>
+                        <figure>
+                            <img loading="lazy" src="../images/media/chamber-kicad.png" alt="KiCad schematic showing Arduino Uno connections to the SHT31, MH-Z16, relay, regulator and transducer interface">
+                            <figcaption>ECE398 · Figure 4.3 · KiCad schematic of the chamber control circuit</figcaption>
+                        </figure>
+                        <figure><img loading="lazy" src="../images/media/ece299-co2.png" alt="CO₂ peaks near 6% and returns to the shaded 4.8–5.2% band around the 5% target."><figcaption>ECE299 · Figure 4.2 · CO₂ recovery after startup</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/ece398-humidity-revisions.png" alt="Six successive trials show the humidity response moving closer to 90% over successive revisions."><figcaption>ECE398 · Figure 5.3 · Humidity controller revisions 1–6</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/ece398-humidity-final.png" alt="The final trace first reaches 90% relative humidity at 7.54 minutes and then stays close to the reference."><figcaption>ECE398 · Figure 5.3 · Final humidity controller, revision 7</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/398-21-0.jpg" alt="Imaging frame"><figcaption>Imaging frame</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/398-21-2.jpg" alt="Auxiliary enclosure"><figcaption>Auxiliary enclosure</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/398-21-3.jpg" alt="Cable access and internal divider"><figcaption>Cable access and internal divider</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/299-16-0.jpg" alt="Early chamber prototype"><figcaption>Early chamber prototype</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/299-16-1.jpg" alt="Original bench setup"><figcaption>Original bench setup</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/299-10-0.jpg" alt="First frame design"><figcaption>First frame design</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/chamber.JPG" alt="Microscope Environmental Control Chamber"><figcaption>Earlier chamber and control setup</figcaption></figure>
+                    </div>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>Arduino</li><li>KiCad</li><li>Embedded Systems</li><li>Environmental Sensors & Regulation</li><li>Closed-Loop Control</li><li>Solenoid Valves</li><li>Buck Converters</li><li>Relay Control</li><li>CAD (Onshape)</li><li>3D Printing</li><li>Prototyping</li><li>System Integration</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#microscope-chamber">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

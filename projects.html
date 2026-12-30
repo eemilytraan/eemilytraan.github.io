@@ -26,12 +26,13 @@
      <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
 
     <!-- title of tab -->
-    <title> Emily Tran </title>
+    <title>Projects | Emily Tran</title>
+    <link rel="stylesheet" href="projects.css">
 </head>
 
 <!-- body of website -->
  <!-- visible stuff -->
-<body>
+<body class="projects-page">
     <div class="navbar__top">
         <span class="highlight-grey"> Princeton University 2028 </span>
     </div>
@@ -78,447 +79,171 @@
         </div>
     </nav>
 
-
-
-
-
-
-
-<!-- PERSONAL PROJECTS -->
-<div class="blue-background">
-    <div class="margin">
-
-        <h2 class="section-title">
-            <span class="highlight-white">
-                Projects
-            </span>
-        </h2>
-
-        <br>
-
-        <div class="project-gallery">
-
-
-            <!-- Robotic Hand - VIDEO -->
-            <div class="project-card">
-                <video
-                    class="project-card__media project-video"
-                    muted
-                    playsinline
-                    preload="auto"
-                >
-                    <source src="images/car.mp4" type="video/mp4">
-                    Your browser does not support this video.
-                </video>
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>Robotic Car with Speed Control and Autonomous Navigation</h3>
-                            <p>
-                This project involves the design, construction, and testing of an
-                <strong>embedded robotic car</strong> that controls its driving speed
-                using wheel-speed feedback and is being extended to navigate using
-                camera input.
-
-                <br><br>
-
-                I built and integrated the car’s <strong>power-distribution,
-                voltage-regulator, and motor-drive circuits</strong>. Separate
-                batteries supply the high-current motor and the electronics, while
-                a common ground provides a reference for signals between them.
-                A PSoC 5LP microcontroller generates a 10 kHz PWM signal that
-                controls a MOSFET motor driver. During hardware bring-up, I used
-                a bench supply, multimeter, and oscilloscope to verify supply
-                voltages, circuit continuity, PWM frequency, and duty cycle
-                before testing the complete vehicle.
-
-                <br><br>
-
-                I completed the <strong>closed-loop speed-control system</strong>
-                using magnets mounted on the wheel and a Hall-effect sensor to
-                measure rotation. PSoC timer captures measure the time between
-                sensor pulses, and embedded firmware converts those measurements
-                into vehicle speed. The controller compares measured speed with
-                the target speed and adjusts motor PWM to respond to changing
-                driving conditions, including the increased load of a ramp.
-                Testing a fixed throttle setting first provided a baseline for
-                evaluating the feedback controller.
-
-                <br><br>
-
-                I have also completed the <strong>camera-navigation hardware</strong>
-                and am developing the remaining navigation software. The camera
-                subsystem integrates a CMOS camera and an LM1881 sync separator,
-                which provides timing signals from the composite video feed.
-                The firmware will use timed video measurements to detect the
-                track line and calculate steering commands for the servo.
-
-                <br><br>
-
-                By combining power distribution, timed sensor acquisition,
-                feedback control, video signal timing, and actuator control,
-                the project provides hands-on experience integrating and
-                debugging the electrical and software interfaces of an
-                autonomous vehicle.
-
-                <br><br>
-
-                <strong><span class="highlight-pink">Skills:</span>
-                PSoC 5LP • Embedded C • Power Distribution • Linear Regulators •
-                MOSFET Motor Drivers • PWM • DC Motor Control • Hall-Effect
-                Sensors • Timer Capture • Speed Estimation • Closed-Loop Control •
-                CMOS Camera Integration • Composite Video • LM1881 Sync
-                Separator • Signal Timing • Servo Control • Oscilloscope Testing •
-                Hardware Bring-Up • System Integration
-                </strong>
-            </p>
-                    </div>
-                </div>
+    <main class="portfolio">
+        <h1>Projects</h1>
+        <article class="work" id="robotic-car">
+            <div class="preview"><video controls playsinline preload="metadata" aria-label="Test 33 - Steering and speed control" poster="images/video/car-01.jpg" src="images/video/car-01.mp4"></video></div>
+            <div class="description">
+                <h2>Robotic Car with Speed Control and Autonomous Navigation</h2>
+                <small>Robotics</small>
+                <p>A camera detects the track line and guides the car’s steering. A separate controller uses wheel-speed measurements to adjust motor power as the car climbs and descends ramps.</p>
+                <ul><li>Embedded C</li><li>PWM</li><li>Feedback control</li></ul>
+                <a href="projects/robotic-car.html">Open project →</a>
             </div>
+        </article>
 
-
-
-            <!-- Environmental Control Chamber -->
-            <div class="project-card">
-                <img
-                    class="project-card__media"
-                    src="images/chamber.JPG"
-                    alt="Project 1"
-                />
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>Microscope Environmental Control Chamber</h3>
-                        <p>
-                            This project involves the design and development of a <strong>custom microscope-compatible environmental chamber</strong> that provides a stable, controlled environment for biological samples during long-term imaging experiments. 
-                            <br><br> The chamber integrates closed-loop regulation of <strong>temperature, humidity, and CO₂ concentration</strong>, using environmental sensors, an Arduino-based control system, and independently controlled heating, humidification, and gas-delivery components. A regulated CO₂ supply and solenoid valve maintain the desired gas concentration, while an external CO₂ sensing loop continuously samples and returns chamber air for real-time feedback. 
-                            <br><br> The compact enclosure is designed to fit around a microscope sample stage while maintaining optical access and accommodating tubing, electrical connections, and interchangeable sample holders. 
-                            <br><br> By combining environmental sensing, automated feedback control, mechanical design, and custom electronics, the system provides a <strong>low-cost and adaptable alternative to commercial microscope incubation chambers</strong> for maintaining physiologically relevant conditions during extended live-cell and biological imaging experiments.
-                            <br><br> <strong><span class="highlight-pink">Skills:</span> Arduino • Embedded Systems • Environmental Sensors & Regulation • Closed-Loop Control • Solenoid Valves • Buck Converters • Relay Control • CAD (Onshape) • 3D Printing • Prototyping • System Integration </strong>
-
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="rocky">
+            <div class="preview"><button type="button" aria-label="Enlarge Rocky"><img src="images/media/rocky.jpg" alt="Rocky with five articulated legs and a front ultrasonic sensor"></button></div>
+            <div class="description">
+                <h2>Rocky — Five-Legged Robot</h2>
+                <small>Robotics</small>
+                <p>Rocky coordinates 15 motorized joints across five legs to walk and balance. An inertial sensor measures body tilt, while an ultrasonic sensor detects obstacles and prompts the robot to stop or turn.</p>
+                <ul><li>Inverse kinematics</li><li>Raspberry Pi</li><li>Feedback control</li></ul>
+                <a href="projects/rocky.html">Open project →</a>
             </div>
+        </article>
 
-
-            <!-- Robotic Hand - VIDEO -->
-            <div class="project-card">
-                <video
-                    class="project-card__media project-video"
-                    muted
-                    playsinline
-                    preload="auto"
-                >
-                    <source src="images/robot-hand.mp4" type="video/mp4">
-                    Your browser does not support this video.
-                </video>
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>Haptic Feedback Robotic Hand with Glove Control</h3>
-
-                        <p>
-                            This project involves the design and development of a
-                            <strong>glove-controlled robotic hand with tactile feedback</strong>
-                            that replicates a user’s finger movements and communicates physical
-                            contact back to the user.
-
-                            <br><br>
-
-                            Five <strong>flex sensors</strong> mounted on a wearable glove measure the bending of each finger, and an Arduino Mega processes these analog signals to control five <strong>servo motors</strong> that actuate the corresponding fingers of a tendon-driven robotic hand. 
-                            
-                            <strong>Force-sensitive resistors (FSRs)</strong> mounted
-                            on the robotic fingertips detect when the hand makes contact with an object. When contact is detected, the Arduino activates a <strong>vibration motor</strong> on the corresponding finger of the glove, providing real-time
-                            haptic feedback, while simultaneously transmitting the contact information to a computer through serial communication.
-
-                            <br><br>
-
-                            By integrating wearable sensing, embedded control, robotic actuation,
-                            force detection, and haptic feedback, the system creates a closed-loop
-                            human-machine interface with potential applications in robotic
-                            teleoperation, prosthetic systems, and remote manipulation.
-                            <br><br> <strong> <span class="highlight-pink">Skills:</span> Arduino Mega • Flex Sensors • FSRs • Servo Motors • Haptic Feedback • Embedded Systems • Sensor Integration • Motor Control • Serial Communication • Closed-Loop Control • Human-Machine Interfaces • CAD (Onshape) • 3D Printing </strong>
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="microscope-chamber">
+            <div class="preview"><button type="button" aria-label="Enlarge Microscope Environmental Control Chamber"><img loading="lazy" src="images/media/398-28-0.jpg" alt="Microscope Environmental Control Chamber"></button></div>
+            <div class="description">
+                <h2>Microscope Environmental Control Chamber</h2>
+                <small>Instrumentation</small>
+                <p>A low-profile chamber surrounds the microscope stage to stabilize conditions during extended imaging. The original prototype regulated CO₂ near 5%, and the revised prototype independently controlled humidity near 90% in room-temperature tests.</p>
+                <ul><li>Arduino</li><li>Sensors</li><li>Closed-loop control</li></ul>
+                <a href="projects/microscope-chamber.html">Open project →</a>
             </div>
+        </article>
 
-            <!-- PES -->
-            <div class="project-card">
-                <img
-                    class="project-card__media"
-                    src="images/pes.png"
-                    alt="Project 3"
-                />
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>Manned Electric Speedboat</h3>
-                        <p>
-                            This project involved the collaborative design, integration, and testing of electrical and embedded systems for Princeton Electric Speedboating’s electric racing boat as part of a ~6-person electrical team. 
-                            <br><br>My primary responsibility was the boat’s telemetry system, where I worked extensively with a <strong>Raspberry Pi to integrate vehicle data with the inverter and support real-time system monitoring</strong>. This included configuring and debugging the Raspberry Pi through SSH, integrating CAN communication and CAN messages, and working with expansion hardware including a <strong>CAN HAT, power-management HAT, and M.2 4G/5G connectivity HAT</strong>. I also contributed to inverter bring-up and motor-control testing, including work toward commanding the inverter and spinning the motor through the system’s control architecture.
-                            <br><br> On the hardware side, I contributed to the team’s custom PCB design in KiCad, with particular involvement in the LDO and buck-converter power regulation circuitry. I also worked extensively in <strong>PCB layout, reviewing component datasheets and footprints for electrical and mechanical compatibility, resizing undersized components to improve manufacturability and hand assembly, and reorganizing the board layout as the design evolved</strong>. After fabrication, I helped hand-solder and assemble the PCB, including reworking small surface-mount components, followed by hardware bring-up and debugging to verify the board’s functionality.
-                            <br><br> The completed boat placed <strong>1st</strong> in the 5-mile Manned Planing Division at the 2026 Promoting Electric Propulsion (PEP) competition, earning 94.0 points with a 12:34 minute race time.
-                            <br><br> <strong> <span class="highlight-pink">Skills:</span> CAN Bus • CAN Messaging • Telemetry • Raspberry Pi • Linux • SSH • Inverter Integration • Motor Control • Embedded Systems • KiCad • PCB Design • PCB Layout • Buck Converters • LDO Regulators • Power Regulation • Component Selection • Datasheet Analysis • PCB Footprints • Hardware Integration • Hardware Debugging • System Testing • Power Electronics </strong>
-
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="robotic-hand">
+            <div class="preview"><video controls muted playsinline preload="metadata" aria-label="Haptic Feedback Robotic Hand with Glove Control" src="images/robot-hand.mp4#t=0.01"></video></div>
+            <div class="description">
+                <h2>Haptic Feedback Robotic Hand with Glove Control</h2>
+                <small>Robotics</small>
+                <p>A sensor glove translates individual finger movements into motion in a tendon-driven robotic hand. When a robotic fingertip touches an object, the corresponding finger on the glove vibrates.</p>
+                <ul><li>Haptics</li><li>Glove control</li><li>Robotics</li></ul>
+                <a href="projects/robotic-hand.html">Open project →</a>
             </div>
-            
+        </article>
 
-
-            <!-- WALL-E -->
-            <div class="project-card">
-                <video
-                    class="project-card__media project-video"
-                    muted
-                    playsinline
-                    preload="auto"
-                >
-                    <source src="images/walle.mp4" type="video/mp4">
-                    Your browser does not support this video.
-                </video>
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>WALL-E Neck Prototype</h3>
-                        <p>
-                            This project involved the collaborative design, fabrication, and testing of a functional WALL-E robot as part of a ~3-person mechanical team.
-                            <br><br>
-                            The WALL-E neck prototype was designed to test a <strong>two-axis motorized mechanism for controlling the position and orientation of the robot’s head</strong>. 
-                            <br><br>The mechanical assembly was first modeled in CAD, incorporating <strong>two motors, a gear train, rotating shafts, and supporting brackets</strong> to translate motor rotation into controlled neck movement. One motor drives the lower joint, rotating the main neck linkage and allowing the neck to pivot forward and backward, while the second motor drives the upper joint to independently adjust the angle of the head relative to the neck. The gear-based transmission transfers torque from each motor to its respective joint while allowing the motors to remain compactly integrated into the structure.
-                            <br><br>After fabricating and assembling the mechanical components, a simple <strong>H-bridge motor driver circuit</strong> was constructed to prototype the electrical actuation of the mechanism. The H-bridge allowed the polarity applied to each DC motor to be reversed, enabling bidirectional rotation and therefore movement of each joint in both directions. 
-                            <br><br>This prototype served as an initial proof of concept for integrating the CAD-designed mechanical transmission with electronic motor control to produce an articulated, multi-degree-of-freedom neck mechanism.
-
-                            <br><br> <strong> 
-                                <span class="highlight-pink">Skills:</span> CAD (Onshape) • DC Motors • H-Bridge Motor Drivers • Gear Trains • Mechanical Design • Motor Control • Electromechanical Systems • Rapid Prototyping • Fabrication • Hardware Debugging </strong>
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="electric-speedboat">
+            <div class="preview"><button type="button" aria-label="Enlarge Manned Electric Speedboat"><img loading="lazy" src="images/pes.png" alt="Manned Electric Speedboat"></button></div>
+            <div class="description">
+                <h2>Manned Electric Speedboat</h2>
+                <small>Electric vehicles</small>
+                <p>Princeton’s electric race boat uses onboard telemetry to monitor propulsion performance in real time. The boat won the five-mile Manned Planing Division at the 2026 Promoting Electric Propulsion competition in 12 minutes and 34 seconds.</p>
+                <ul><li>Electrical integration</li><li>Embedded systems</li><li>Testing</li></ul>
+                <a href="projects/electric-speedboat.html">Open project →</a>
             </div>
+        </article>
 
-
-            <!-- Drone -->
-            <div class="project-card">
-                <img
-                    class="project-card__media"
-                    src="images/drone.png"
-                    alt="Project 5"
-                />
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>Custom-Built Quadcopter & Flight Control System</h3>
-                        <p>
-                            This project will involve the design and development of a custom quadcopter and flight control system built from individual electrical and mechanical components. 
-                            <br><br>The planned system will integrate brushless DC motors, electronic speed controllers (ESCs), a LiPo power system, a microcontroller-based flight controller, an inertial measurement unit (IMU), and wireless communication for remote control. 
-                            <br><br>The flight controller will use <strong>accelerometer and gyroscope measurements</strong> to estimate the drone’s orientation, with the goal of implementing sensor fusion and <strong>PID-based feedback control</strong> to stabilize roll, pitch, and yaw by continuously adjusting individual motor speeds. 
-                            <br><br>Firmware will be developed to handle sensor acquisition, motor commands, control algorithms, and communication between the drone and transmitter.
-                            <br><br> <strong> <span class="highlight-pink">Skills:</span> Embedded Systems • C/C++ • Microcontrollers • IMU Sensors • Sensor Fusion • PID Control • Feedback Control • BLDC Motor Control • ESCs • PWM/DShot • Power Electronics • LiPo Power Systems • Wireless Communication • Hardware Integration • System Testing & Debugging </strong>
-
-
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="walle-neck">
+            <div class="preview"><video controls muted playsinline preload="metadata" aria-label="WALL-E Neck Prototype" src="images/walle.mp4#t=0.01"></video></div>
+            <div class="description">
+                <h2>WALL-E Neck Prototype</h2>
+                <small>Mechanical design</small>
+                <p>Two independently driven joints allow WALL-E to lean forward or backward and tilt its head. A compact gear train transfers motion from each motor to its respective joint.</p>
+                <ul><li>Prototyping</li><li>Fabrication</li><li>Mechanisms</li></ul>
+                <a href="projects/walle-neck.html">Open project →</a>
             </div>
+        </article>
 
-
-            <!-- PUNC -->
-            <div class="project-card">
-                <img
-                    class="project-card__media"
-                    src="images/punc.png"
-                    alt="Project 6"
-                />
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>16-Bit Microprocessor & FPGA Implementation</h3>
-                        <p>
-                            This project involved the collaborative design, implementation, and hardware deployment of PUnC (Princeton University Computer), a <strong>16-bit stored-program microprocessor</strong>, using Verilog and Xilinx Vivado. The processor was built around a <strong>custom datapath</strong> and <strong>finite-state-machine controller</strong> following a fetch-decode-execute architecture, integrating a register file, memory, program counter, instruction register, ALU, condition codes, multiplexers, and supporting control logic. The datapath and corresponding control signals were designed to execute a subset of the <strong>LC-3 instruction set</strong>, including arithmetic, logical, branching, subroutine, load/store, and indirect-memory operations.
-                            <br><br>The completed processor was first verified through Verilog simulation and instruction-level testbenches, then synthesized and implemented in Vivado for deployment onto a <strong>Xilinx Artix-7 FPGA</strong> on a <strong>Digilent Basys3 board</strong>. The FPGA implementation mapped processor debug signals to physical switches, LEDs, buttons, and a four-digit seven-segment display, allowing direct inspection of the program counter, register file, and memory during execution. After successful synthesis and implementation, the design was converted into a <strong>bitstream</strong>, programmed onto the FPGA, and tested interactively on physical hardware. As a final demonstration, we wrote and executed a <strong>custom LC-3 assembly program</strong> that calculates the least common multiple (LCM) of two integers using register operations, conditional branches, repeated addition, and subtraction.
-
-                             <br><br> <strong> <span class="highlight-pink">Skills:</span> Verilog • Xilinx Vivado • FPGA Development • Xilinx Artix-7 • Digilent Basys3 • RTL Design • Digital Logic Design • Computer Architecture • Microprocessor Design • Datapath Design • Finite State Machines (FSMs) • LC-3 Assembly • Instruction Set Architecture (ISA) • ALU Design • Register Files • Memory Architecture • Control Logic • Multiplexers • FPGA Synthesis • Implementation • Bitstream Generation • Hardware Programming • Hardware Simulation • Testbenches • Digital Hardware Debugging</strong>
-
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="quadcopter">
+            <div class="preview"><button type="button" aria-label="Enlarge Custom-Built Quadcopter & Flight Control System"><img loading="lazy" src="images/drone.png" alt="Custom-Built Quadcopter & Flight Control System"></button></div>
+            <div class="description">
+                <h2>Custom-Built Quadcopter & Flight Control System</h2>
+                <small>Planned project</small>
+                <p>This proposed quadcopter uses accelerometer and gyroscope readings to estimate its orientation. The planned flight controller will adjust the four motor speeds to stabilize roll, pitch, and yaw.</p>
+                <ul><li>Flight control</li><li>Electronics</li><li>Quadcopters</li></ul>
+                <a href="projects/quadcopter.html">Open project →</a>
             </div>
+        </article>
 
-
-            <!-- SIMON -->
-            <div class="project-card">
-                <img
-                    class="project-card__media"
-                    src="images/simon.png"
-                    alt="Project 7"
-                />
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>Simon — FPGA Memory Game</h3>
-                        <p>
-                            This project involved the collaborative design, implementation, and testing of a <strong>two-player Simon memory game</strong> as a <strong>register-transfer level (RTL) digital system</strong> using Verilog. We developed the system architecture by designing a high-level state machine, datapath, and finite-state-machine controller to manage four gameplay states: <strong>input, playback, repeat, and done</strong>. The datapath integrated registers, counters, comparators, input-validation logic, and a 64-entry, 4-bit memory to store and retrieve an expanding sequence of player-generated patterns. Control logic coordinated memory writes, sequence indexing, pattern validation, LED outputs, and state transitions as players alternated between adding, viewing, and reproducing the stored sequence.
-                            <br><br>The design was implemented in Verilog and extensively verified through modular and system-level testbenches, including reset behavior, legal and illegal input handling, sequential memory reads and writes, playback ordering, correct and incorrect pattern comparisons, and game-ending conditions. The completed design was then synthesized and implemented in Xilinx Vivado on a <Strong>Xilinx Artix-7 FPGA</Strong>, transforming the RTL design into a physically playable Simon game. The FPGA used switches for four-bit player inputs and difficulty selection, LEDs to display patterns and game states, and a pushbutton clock to advance gameplay. A <strong>50 MHz system clock</strong> and <strong>button-debouncing module</strong> were also incorporated to produce a clean clock signal from the physical pushbutton during FPGA operation.
-
-                             <br><br> <strong> <span class="highlight-pink">Skills:</span> Verilog • Xilinx Vivado • FPGA Development • Xilinx Artix-7 • RTL Design • Digital Logic Design • Datapath Design • Finite State Machines (FSMs) • High-Level State Machines (HLSMs) • Memory Architecture • Registers & Counters • Comparator Logic • Control Logic • Sequential Logic • Synchronous Systems • Hardware Simulation • Testbenches • FPGA Synthesis • FPGA Implementation • Hardware Debugging • Button Debouncing</strong>
-
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="punc">
+            <div class="preview"><button type="button" aria-label="Enlarge 16-Bit Microprocessor & FPGA Implementation"><img loading="lazy" src="images/punc.png" alt="16-Bit Microprocessor & FPGA Implementation"></button></div>
+            <div class="description">
+                <h2>16-Bit Microprocessor & FPGA Implementation</h2>
+                <small>Computer architecture</small>
+                <p>PUnC is a 16-bit processor designed in Verilog and implemented on an FPGA. It executes a subset of LC-3 instructions, demonstrated by an assembly program that computes the least common multiple of two integers.</p>
+                <ul><li>Digital logic</li><li>FPGA</li><li>Processor design</li></ul>
+                <a href="projects/punc.html">Open project →</a>
             </div>
+        </article>
 
-
-            <!-- Puzzle -->
-            <div class="project-card">
-                <img
-                    class="project-card__media"
-                    src="images/puzzle.png"
-                    alt="Project 8"
-                />
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>Atom-Inspired Acrylic Puzzle Keychain</h3>
-                        <p>
-                            This project involved the design and fabrication of an atom-inspired interlocking puzzle keychain using laser-cut acrylic. 
-                            <br><br> As a team (4), we first established the overall <strong>geometry, dimensions, and assembly requirements</strong> for the puzzle, then divided the design so that each member was responsible for creating an individual interlocking piece in SolidWorks. Because the pieces were designed separately, maintaining consistent measurements and tolerances was important to ensure that the final components fit together correctly. 
-                            <br><br> The completed CAD designs were then fabricated from different colors of acrylic using <strong>laser cutting</strong> and assembled into a compact, functional keychain. The project provided hands-on experience translating shared design specifications into individually manufactured components that integrate into a complete mechanical assembly.
-
-                             <br><br> <strong> <span class="highlight-pink">Skills:</span> CAD (SolidWorks) • Laser Cutting • Acrylic Fabrication • Mechanical Design • Design for Manufacturing (DFM) • Dimensional Tolerancing • Design Integration • Technical Measurements • Collaborative Engineering Design</strong>
-
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="simon">
+            <div class="preview"><button type="button" aria-label="Enlarge Simon — FPGA Memory Game"><img loading="lazy" src="images/simon.png" alt="Simon — FPGA Memory Game"></button></div>
+            <div class="description">
+                <h2>Simon — FPGA Memory Game</h2>
+                <small>Digital systems</small>
+                <p>In this two-player FPGA game, players extend a sequence of four-bit patterns and reproduce it using switches. The hardware stores each pattern, plays the sequence on LEDs, and checks each response in order.</p>
+                <ul><li>FPGA</li><li>RTL</li><li>Game logic</li></ul>
+                <a href="projects/simon.html">Open project →</a>
             </div>
+        </article>
 
-
-            <!-- MD Anderson -->
-            <div class="project-card">
-                <img
-                    class="project-card__media"
-                    src="images/echomod.png"
-                    alt="Project 9"
-                />
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>EchoMod — Subdermal Ultrasonic Echolocation System</h3>
-                        <p>
-                            This project involved the conceptual design and engineering analysis of EchoMod, a <strong>subdermal ultrasonic sensing system</strong> designed to augment human spatial perception through echolocation. 
-                            <br><br> The system integrates a <Strong>PZT MEMS ultrasonic transducer array</Strong> for transmitting and receiving echoes, an <Strong>IMU</Strong> for tracking head motion, a <Strong>mastoid processing unit</Strong> for signal processing and wireless power, and a <strong>bone-anchored hearing interface</strong> to translate environmental information into perceptible spatial cues. 
-                            <br><br>The design uses a closed-loop architecture in which ultrasonic echoes are processed to estimate obstacle distance, direction, and motion, then encoded into bone-conduction feedback that updates continuously as the user moves. Engineering analysis focused on the feasibility of a fully integrated implant, including acoustic impedance matching, thermal and power constraints, mechanical reliability, and long-term biocompatibility.
-                            <br><br> <strong><span class="highlight-pink">Skills:</span> Biomedical Device Design • Ultrasonic Sensing • PZT MEMS / PMUTs • Piezoelectric Transducers • IMU Sensing • Signal Processing • Sensor Fusion • Closed-Loop Systems • Bone-Conduction Interfaces • Wireless Power Transfer • Li-Ion Power Systems • Acoustic Impedance Matching • Thermal Analysis • Biocompatibility • Implantable Electronics • Engineering Feasibility Analysis</strong>
-
-
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="acrylic-puzzle">
+            <div class="preview"><button type="button" aria-label="Enlarge Atom-Inspired Acrylic Puzzle Keychain"><img loading="lazy" src="images/puzzle.png" alt="Atom-Inspired Acrylic Puzzle Keychain"></button></div>
+            <div class="description">
+                <h2>Atom-Inspired Acrylic Puzzle Keychain</h2>
+                <small>Fabrication</small>
+                <p>Four interlocking pieces of laser-cut acrylic form an atom-shaped keychain. Each piece was modeled separately in SolidWorks using shared dimensions and tolerances so the joints would align during assembly.</p>
+                <ul><li>Laser cutting</li><li>Acrylic</li><li>Puzzle design</li></ul>
+                <a href="projects/acrylic-puzzle.html">Open project →</a>
             </div>
+        </article>
 
-
-            <!-- echomod -->
-            <div class="project-card">
-                <img
-                    class="project-card__media"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWt_SQWcgYmxSiOqf9yHAGs5a69X9gwNIsS_9B4DyOwA&s=10"
-                    alt="Project 10"
-                />
-
-                <div class="project-card__overlay">
-                    <div class="project-card__content">
-                        <h3>MD Anderson Medical Device Projects</h3>
-                        <p>
-                            Proprietary medical device projects in collaboration with the MD Anderson Cancer Center, including the design and development of <strong>novel devices</strong> for cancer treatment and research. These projects involve interdisciplinary collaboration, prototyping, and testing to address clinical needs and improve patient outcomes.
-                            <br><br> My electromechanical medical device prototype placed <strong>3rd</strong> at the UT MD Anderson 2026 CATALYST Poster Symposium, recognizing the project’s engineering design, functionality, and potential clinical impact.
-                            <br><br><strong><span class="highlight-pink">Skills:</span> Medical Device Design • Circuit Design • KiCad • PCB Design • Data Acquisition • Embedded Systems • I2C • UART • Serial Communication • Electromechanical Prototyping • CAD (SolidWorks) • Bench Testing • Hardware Debugging • Rapid Prototyping • Interdisciplinary Collaboration • Clinical Needs Assessment • Testing & Validation • Regulatory Considerations </strong>
-
-
-                        </p>
-                    </div>
-                </div>
+        <article class="work" id="echomod">
+            <div class="preview"><button type="button" aria-label="Enlarge EchoMod — Subdermal Ultrasonic Echolocation System"><img loading="lazy" src="images/echomod.png" alt="EchoMod — Subdermal Ultrasonic Echolocation System"></button></div>
+            <div class="description">
+                <h2>EchoMod — Subdermal Ultrasonic Echolocation System</h2>
+                <small>Concept design</small>
+                <p>EchoMod is a proposed sensory device that combines ultrasonic echoes with head-motion data to estimate obstacle distance and direction. The design would convey that information through bone conduction.</p>
+                <ul><li>Ultrasound</li><li>Sensing</li><li>Engineering analysis</li></ul>
+                <a href="projects/echomod.html">Open project →</a>
             </div>
+        </article>
 
+        <article class="work" id="medical-devices">
+            <div class="preview"><button type="button" aria-label="Enlarge MD Anderson Medical Device Projects"><img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWt_SQWcgYmxSiOqf9yHAGs5a69X9gwNIsS_9B4DyOwA&s=10" alt="MD Anderson Medical Device Projects"></button></div>
+            <div class="description">
+                <h2>MD Anderson Medical Device Projects</h2>
+                <small>Biomedical engineering</small>
+                <p>This collaboration with MD Anderson Cancer Center explored medical devices for cancer treatment and research. An electromechanical prototype developed through the project earned third place at the 2026 CATALYST Poster Symposium.</p>
+                <ul><li>Medical devices</li><li>Prototyping</li><li>Testing</li></ul>
+                <a href="projects/medical-devices.html">Open project →</a>
+            </div>
+        </article>
 
-
-
-             <!-- VSA WEBSITE PROJECT -->
-
-            <a
-    href="https://princetonvsa.vercel.app/"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="project-card-link"
->
-
-<div class="project-card">
-
-    <!-- Live Website Preview -->
-    <iframe
-        src="https://princetonvsa.vercel.app/"
-        class="project-card__media project-website"
-        title="Princeton Vietnamese Student Association Website"
-        loading="lazy"
-    ></iframe>
-
-    <!-- VSA -->
-    <div class="project-card__overlay">
-
-        <div class="project-card__content">
-
-            <h3>
-                Princeton Vietnamese Student Association Website
-            </h3>
-
-            <p>
-                This project involves the
-                design and development of a website for Princeton’s <strong>Vietnamese Student Association (VSA)</strong>
-                to provide a centralized platform for the organization’s events,
-                leadership, resources, and community.
-
-                <br><br>
-
-                The website was developed with an emphasis on responsive design,
-                intuitive navigation, and a visual identity that represents VSA
-                and its cultural community.
-
-                <br><br>
-
-                I designed the site structure and user interface while developing
-                the front end using <strong>HTML, CSS, and JavaScript</strong> to ensure the website
-                functions across desktop and mobile devices.
-
-                <br><br>
-
-                By integrating web development, UI/UX design, responsive layouts,
-                and content organization, the project creates an accessible digital
-                platform that allows students to learn about VSA, discover upcoming
-                events, and engage with the organization.
-                <br><br> <strong> <span class="highlight-pink">Skills:</span> HTML • CSS • JavaScript • Responsive Web Design • UI/UX Design • Front-End Development • Content Organization • Web Accessibility • Cross-Browser Compatibility </strong>
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-            </a>
-
-
-
-
-
-        </div>
-
-    </div>
-</div>
-
-
-
-
-
+        <article class="work" id="vsa">
+            <div class="preview"><iframe loading="lazy" title="Princeton Vietnamese Student Association Website" src="https://princetonvsa.vercel.app/"></iframe></div>
+            <div class="description">
+                <h2>Princeton Vietnamese Student Association Website</h2>
+                <small>Web development</small>
+                <p>The Princeton Vietnamese Student Association website brings event listings, officer profiles, and student resources together in a responsive layout designed for phones and desktop screens.</p>
+                <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                <a href="https://princetonvsa.vercel.app/" target="_blank" rel="noopener">Visit website ↗</a>
+                <a href="projects/vsa.html">Open project →</a>
+            </div>
+        </article>
+    </main>
+    <dialog id="image-viewer" aria-label="Project image">
+        <button type="button" aria-label="Close image">×</button>
+        <img alt="">
+    </dialog>
+    <script>
+        const viewer = document.querySelector('#image-viewer');
+        const enlarged = viewer.querySelector('img');
+        document.querySelectorAll('.preview button').forEach(button => {
+            button.addEventListener('click', () => {
+                const image = button.querySelector('img');
+                enlarged.src = image.src;
+                enlarged.alt = image.alt;
+                viewer.showModal();
+            });
+        });
+        viewer.addEventListener('click', event => {
+            if (event.target !== enlarged) viewer.close();
+        });
+    </script>
 
     <!-- =========================
          FOOTER

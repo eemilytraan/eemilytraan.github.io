@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>Rocky — Five-Legged Robot | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#rocky">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Robotics</small>
+                <h1>Rocky — Five-Legged Robot</h1>
+                <p>Rocky coordinates 15 motorized joints across five legs to walk and balance. An inertial sensor measures body tilt, while an ultrasonic sensor detects obstacles and prompts the robot to stop or turn.</p>
+                <ul><li>Inverse kinematics</li><li>Raspberry Pi</li><li>Feedback control</li></ul>
+            </div>
+            <div class="hero-media"><img src="../images/media/rocky.jpg" alt="Rocky with five articulated legs and a front ultrasonic sensor"></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>Rocky is a five-legged robot inspired by Project Hail Mary. Our team wanted to give the same machine two very different abilities. It had to hold its body level when the ground shifted, then coordinate fifteen joints to walk and respond to obstacles. We also programmed a wave and a dance to show how much expression we could get from the leg mechanisms.</p>
+                    <p>We started from Jeanette Mueller’s Rocky MK1 CAD files and inverse kinematics library. Our work brought the mechanical assemblies, power distribution, sensor feedback, and motion control together on the physical robot.</p>
+                    <h3>Two demonstrations of the same machine</h3>
+                    <p>In the balancing demonstration, the feet stay planted while the body moves relative to them. In the walking demonstration, the feet have to leave the floor in sequence. That difference gave us a useful way to divide the project. We could test how the joints responded to a requested body pose before adding the timing and contact changes of a moving gait.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>A Raspberry Pi commands five legs through a serial servo driver. Each leg has three ST3020 servos at the coxa, femur, and tibia joints. Inverse kinematics converts a desired foot position into three angles. Each command must fit both the geometry of the leg and the physical travel of its joints.</p>
+                    <p>The robot uses two kinds of feedback. An inertial measurement unit measures roll and pitch for balancing. A forward-facing ultrasonic sensor measures clearance for walking. We distributed power and serial data across five leg branches so we could check one assembly at a time.</p>
+                    <h3>From Python commands to joint motion</h3>
+                    <p>We used Python scripts on the Raspberry Pi to communicate with a Waveshare Servo Driver HAT. The serial IDs let us address individual joints and read their encoder positions. A request to change body height became a set of foot positions, then a set of joint angles, and finally a set of bounded encoder commands. At each transition we could compare the requested pose with the physical leg.</p>
+                    <p>The BNO085 supplied orientation over I²C. The HC-SR04 supplied a distance measurement in front of the body. Those signals operate on different timescales. The leveling routine repeatedly corrects small errors, while the walking routine has to decide whether to finish a step, stop to look, or turn.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <p>A mechanically level stance produced readings of −1.84° roll and −2.07° pitch. Driving both readings to zero would have introduced a tilt. We used the settled pose as our reference and swept the commanded angles in one-degree steps, excluding positions outside the reachable workspace.</p>
+                    <p>Large disturbances exposed a different limit. Once a command reached ±20°, the controller had little room to correct further. The robot generally recovered from tilts around 10°, but the remaining error grew beyond roughly 12°.</p>
+                    <h3>Why a single distance reading was unreliable</h3>
+                    <p>The ultrasonic sensor occasionally timed out or reported spikes between 300 and 650 cm. In the walk trace, a large number immediately after a close detection could therefore be misleading. The most informative part of the record was the sequence of readings and state changes around each stop. We also tried LiDAR, but the readings were too inconsistent to use in the final demonstration.</p>
+                    <p>We used the calibration sweep to convert measured roll and pitch errors into joint corrections every 40 ms. Across ten disturbance trials, the controller generally brought the remaining error below one degree for tilts around ten degrees. Beyond that range, the travel limits still mattered.</p>
+                    <p>For walking, we kept ultrasonic sensing and separated a stop from the decision to turn. Rocky stopped when an obstacle appeared within 60 cm, looked again, and then turned or resumed. Across 11 trials, it stopped on all 22 detections, turned 15 times, and continued directly seven times.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>We assigned each servo an ID, set its neutral encoder position to 2048, and measured its mechanical endpoints. We pulled the software limits inward by 5% before commanding all fifteen servos together.</p>
+                    <p>For leveling, we fitted planes to the measured sweep and used the mapping in a proportional-integral controller updated every 40 ms. We ran ten trials, disturbing the stance by lifting a leg. In one trial, a disturbance pushed pitch error to roughly −11°. The error crossed zero about two seconds after the peak and settled near 0.2° by the twenty-second mark.</p>
+                    <p>For walking, a reading below 60 cm triggered a stop and a new look at the path. Across 11 trials, Rocky stopped on all 22 detections. It turned 15 times and resumed directly seven times. Most interruptions came from someone stepping into the path, so these trials primarily tested sudden obstacles.</p>
+                    <h3>Integration from November 13 to December 15</h3>
+                    <p>We spent November 13–25 assigning IDs and checking travel one joint at a time. On November 30 we verified Pi communication on the bench. Intermittent breadboard connections made it difficult to distinguish a communication failure from a power interruption, so we moved to a dedicated distribution assembly.</p>
+                    <p>From December 4–8 we exercised height, pan, and tilt commands. On December 9–10 we tested both sensors independently. During the final integration period we varied stride length, leg lift, and servo acceleration to reduce jitter. The gallery preserves those intermediate checks alongside the completed walk.</p>
+                    <p>One recorded walk contained five detect-turn-resume cycles. Most detections came at 58–60 cm. A person stepping close produced a reading of 33.5 cm. Each turn took about 2.2 seconds, and the first clear reading after each turn exceeded 98 cm.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>The current routine pauses to check the path. A wider field of view could help Rocky notice obstacles while a step is still underway. I would compare additional range sensors with the original single-sensor setup on angled surfaces, narrow obstacles, and approaches from the side.</p>
+                    <h3>Separating detection from recovery</h3>
+                    <p>I would score the next trials in stages. Did the sensor see the obstruction, did the robot stop before contact, and did the turn leave a clear route? Recording those outcomes separately would tell us whether a failed run calls for a change to sensing, motion timing, or the decision to resume.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <div class="gallery" aria-label="Project media">
+                        <figure><img src="../images/media/rocky.jpg" alt="Rocky with five articulated legs and a front ultrasonic sensor"><figcaption>Rocky · Assembled robot</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Demo Video" poster="../images/video/rocky-01.jpg" src="../images/video/rocky-01.mp4"></video><a href="https://drive.google.com/file/d/13QCT57fMo2Eki7EnhU42GLLlbzrWC5wD/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Demo Video</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Fin35.jpg" alt="Leg geometry"><figcaption>Leg geometry</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Fin3.jpg" alt="System overview"><figcaption>System overview</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Fin17.jpg" alt="Power distribution"><figcaption>Power distribution</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Fin24.jpg" alt="Tilt calibration sweep"><figcaption>Tilt calibration sweep</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Fin5.jpg" alt="Leveling response"><figcaption>Leveling response</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Fin29.jpg" alt="Command limits"><figcaption>Command limits</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Fin16.jpg" alt="Distance and walking states"><figcaption>Distance and walking states</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/Fin7.jpg" alt="Turn and resume decisions"><figcaption>Turn and resume decisions</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Final Walk Control" src="../images/video/rocky-02.mp4"></video><a href="https://drive.google.com/file/d/1tXRoqCpdDBt5xHD4myxTRUN-65j6j0Ff/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Final Walk Control</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Final Tilt Control" src="../images/video/rocky-03.mp4"></video><a href="https://drive.google.com/file/d/1ldNXmoO0-84Z6DzMJ8PsLXsGlkaf9csb/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Final Tilt Control</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Final Wave" src="../images/video/rocky-04.mp4"></video><a href="https://drive.google.com/file/d/1cTYbcAQ7SZMPuB7d8nSMfUdC0F47TSJE/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Final Wave</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Final Dance" src="../images/video/rocky-05.mp4"></video><a href="https://drive.google.com/file/d/1C2zdKvwh5Eoex4cY59d_E6e_mxIA2DPN/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Final Dance</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="Live Demo" src="../images/video/rocky-06.mp4"></video><a href="https://drive.google.com/file/d/1mn1v4ZnJzCP4KCD_cQ_dCJQxhFtPJ_fm/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>Live Demo</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="1: testing servo through drive board with bench DC" src="../images/video/rocky-07.mp4"></video><a href="https://drive.google.com/file/d/1q_G2RcvjLupCeLvoOtsb9u3aS7u-6ieB/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>1: testing servo through drive board with bench DC</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="2: test every joint individually with raspberry pi with mechanical frame" src="../images/video/rocky-08.mp4"></video><a href="https://drive.google.com/file/d/1TtLFfYcbzcq3JxBimO7GN0wZSdhAAxqQ/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>2: test every joint individually with raspberry pi with mechanical frame</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="3: servos don&#x27;t go beyond their calibrated limits" src="../images/video/rocky-09.mp4"></video><a href="https://drive.google.com/file/d/11Vy8DFd90-hplRAk8TCMztOMAjeprAIV/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>3: servos don&#x27;t go beyond their calibrated limits</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="4: all 15 servos moving at once" src="../images/video/rocky-10.mp4"></video><a href="https://drive.google.com/file/d/1WbIhAkqCso2MCdP6hN7QBvTagGLNTpBV/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>4: all 15 servos moving at once</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="5: live reading of encoder positions on servos" src="../images/video/rocky-11.mp4"></video><a href="https://drive.google.com/file/d/1MFTuDZoSf8enx95xpShm5282bzwSDHMM/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>5: live reading of encoder positions on servos</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="6: battery voltage within safe operating range with balance reader" src="../images/video/rocky-12.mp4"></video><a href="https://drive.google.com/file/d/1lgV0DRCv6vjtvhgyxfwm6D4TFRwT3WZh/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>6: battery voltage within safe operating range with balance reader</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="7: testing power distribution block switch, off is open circuit" src="../images/video/rocky-13.mp4"></video><a href="https://drive.google.com/file/d/1oy2FaCfYMLeIZ4GGGde0rjJArGwqDs9U/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>7: testing power distribution block switch, off is open circuit</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="8: power distribution board continuity" src="../images/video/rocky-14.mp4"></video><a href="https://drive.google.com/file/d/1Aewjf1WXx-L_j8YB197yFQeLjTV_s-Zf/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>8: power distribution board continuity</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="9: servo bus driver board power supply" src="../images/video/rocky-15.mp4"></video><a href="https://drive.google.com/file/d/1VJh0u1x3KQpKzw1apFomVb5zJ7Epv2ij/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>9: servo bus driver board power supply</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="10: voltage from battery is stable under load" src="../images/video/rocky-16.mp4"></video><a href="https://drive.google.com/file/d/1KItiepXcV7UJtc9UwFxlkSkBf37BBXTL/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>10: voltage from battery is stable under load</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="11: buck converter output is around 5V" src="../images/video/rocky-17.mp4"></video><a href="https://drive.google.com/file/d/1zEM1OeKc0iqoaumWNUFzvxXj1HrkhKj7/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>11: buck converter output is around 5V</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="12: current under load on ammeter" src="../images/video/rocky-18.mp4"></video><a href="https://drive.google.com/file/d/1VZwOU2jfwrwOd6tVoty2TZ6qx8-YkYEH/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>12: current under load on ammeter</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="13: imu reading" src="../images/video/rocky-19.mp4"></video><a href="https://drive.google.com/file/d/1yGGX9dzJ7N1XkNbmjgDTJLW1idBh8UMM/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>13: imu reading</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="14: imu reading sweep" src="../images/video/rocky-20.mp4"></video><a href="https://drive.google.com/file/d/1WriAa3w9USPh2c58_wLymGcEyv-8-JAG/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>14: imu reading sweep</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="16: ultrasonic sensor test with trigger and echo signals" src="../images/video/rocky-21.mp4"></video><a href="https://drive.google.com/file/d/13kjj849dYGTXwzk_fZFitRXOoMF2yHRs/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>16: ultrasonic sensor test with trigger and echo signals</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="17a: height adjustment" src="../images/video/rocky-22.mp4"></video><a href="https://drive.google.com/file/d/1n5TSpV-q9yx-zLTLPx7EsVffkeNMMkAL/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>17a: height adjustment</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="17b: tilt adjustment" src="../images/video/rocky-23.mp4"></video><a href="https://drive.google.com/file/d/1QNTmLOHokQhm07kMNxa41OVA-mw9LKvo/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>17b: tilt adjustment</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="18: tilt control" src="../images/video/rocky-24.mp4"></video><a href="https://drive.google.com/file/d/1BhtEQXvYb_Ek-Uqo_AwMU3XJdibizCgx/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>18: tilt control</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="19a: basic walk" src="../images/video/rocky-25.mp4"></video><a href="https://drive.google.com/file/d/1wW99onkVw4opDeBV58vEvpIMhKWhEB7K/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>19a: basic walk</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="19b: basic turn" src="../images/video/rocky-26.mp4"></video><a href="https://drive.google.com/file/d/1w9_wKjXRMtycZ3ECFD7gAd_ZpVr3HThe/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>19b: basic turn</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="20: Obstacle detection and avoidance" src="../images/video/rocky-27.mp4"></video><a href="https://drive.google.com/file/d/1AwLJ2bHVJQ5u_kAp4F75RKOZtR7O9C91/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>20: Obstacle detection and avoidance</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="21a: wave" src="../images/video/rocky-28.mp4"></video><a href="https://drive.google.com/file/d/1uvjuJDkWjH8BWk75h5Z0_fkxQIO0Q19B/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>21a: wave</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="21b: dance" src="../images/video/rocky-29.mp4"></video><a href="https://drive.google.com/file/d/1OUo7BznUoO5m-fg1AA5F2RUU2f-1HljL/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>21b: dance</figcaption></figure>
+                        <figure><video controls playsinline preload="none" aria-label="For Fun: dance ft. ballerina truckerina" src="../images/video/rocky-30.mp4"></video><a href="https://drive.google.com/file/d/1bciu6Zq2KUI82KxGjEaKsxNExZEfxMQh/view" target="_blank" rel="noopener">Watch original in Drive ↗</a><figcaption>For Fun: dance ft. ballerina truckerina</figcaption></figure>
+                    </div>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>Raspberry Pi</li><li>Inverse kinematics</li><li>Servo calibration</li><li>Serial communication</li><li>IMU</li><li>Ultrasonic ranging</li><li>PI control</li><li>Gait planning</li><li>Power distribution</li><li>Data analysis</li><li>3D assembly</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#rocky">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

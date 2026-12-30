@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>MD Anderson Medical Device Projects | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#medical-devices">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Biomedical engineering</small>
+                <h1>MD Anderson Medical Device Projects</h1>
+                <p>This collaboration with MD Anderson Cancer Center explored medical devices for cancer treatment and research. An electromechanical prototype developed through the project earned third place at the 2026 CATALYST Poster Symposium.</p>
+                <ul><li>Medical devices</li><li>Prototyping</li><li>Testing</li></ul>
+            </div>
+            <div class="hero-media"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWt_SQWcgYmxSiOqf9yHAGs5a69X9gwNIsS_9B4DyOwA&s=10" alt="MD Anderson Medical Device Projects"></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>I collaborated with MD Anderson Cancer Center on medical device prototypes for cancer treatment and research. My work included an electromechanical prototype that I presented at the 2026 CATALYST Poster Symposium.</p>
+                    <p>The public record of this project centers on my role as an engineer and the symposium presentation. Device geometry, circuitry, and clinical workflows remain private.</p>
+                    <h3>The scope of my contribution</h3>
+                    <p>My work included electronic design, physical prototyping, and the communication of results to people with different technical backgrounds. The prototype brought those activities together. It gave the team something tangible to discuss when a description of the intended behavior left room for more than one interpretation.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>The prototype combines electronic circuitry with mechanical components. The device designs are proprietary, so I’ve kept the internal layouts and operating details private.</p>
+                    <p>My contribution crossed the boundary between circuit design and the physical prototype. I had to consider the relationship between an electrical measurement and an observable mechanical response when explaining the system to collaborators.</p>
+                    <h3>Three views of the same prototype</h3>
+                    <p>In a circuit drawing, the important relationship is between an input, the circuitry that processes it, and the resulting electrical output. In a mechanical model, the questions concern the relative position and movement of parts. On the bench, both views have to describe the same physical event. My work required moving between those views while keeping the clinical question in sight.</p>
+                    <p>The skills listed here reflect that range. KiCad supported the electronics work, SolidWorks supported the mechanical design, and data acquisition connected the behavior of the assembled prototype to the engineering discussion.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <h3>Turning a clinical goal into a prototype test</h3>
+                    <p>A clinician could describe the intended outcome while I could describe the electrical signal I expected to measure. We needed to agree on what the prototype would have to do for that measurement to mean something to both of us.</p>
+                    <p>I used the electromechanical prototype as a common reference. I connected each part of my explanation to something we could observe on the bench. What did the electronics register, what did the assembly do, and how did that behavior relate to the original request? That gave collaborators a concrete way to discuss the design without relying on circuit terminology.</p>
+                    <h3>Explaining the limits of the demonstration</h3>
+                    <p>A single response can show that a mechanism operates. It cannot establish repeatability or clinical effectiveness. For the CATALYST poster, I separated the clinical motivation from the engineering observations and described what the prototype demonstrated. That let me present the work clearly while keeping proprietary design details private.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>I worked on circuit design, prototyping, and testing. My electromechanical prototype placed third at the UT MD Anderson 2026 CATALYST Poster Symposium.</p>
+                    <p>The poster gave me an opportunity to explain the clinical motivation, my design contribution, and what the prototype could demonstrate. The award recognized the prototype and its engineering design.</p>
+                    <h3>From the workbench to the poster</h3>
+                    <p>I organized the engineering story around the original need, the part of that need addressed by the prototype, and the observations available from testing. That sequence made it possible to discuss the purpose of the work without asking every visitor to interpret a circuit drawing.</p>
+                    <p>The symposium presentation also required a clear distinction between my contribution and the broader collaboration. I presented the electromechanical prototype and its engineering design. The larger clinical motivation came from the work with MD Anderson, and evaluating patient outcomes would require a separate study.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>For a future iteration, I would work with the clinical team to prioritize the most important use cases and define a repeatable test for each one.</p>
+                    <p>I would document the expected observation, the conditions of the test, and the limits of each conclusion so that collaborators could review the evidence consistently.</p>
+                    <h3>Planning a repeatability review</h3>
+                    <p>For each proposed test, I would identify which observation counts as success, which conditions need to remain constant, and which source of variation the trial is meant to examine. I would keep an unexpected result alongside the successful examples so reviewers could see where the prototype still needs work.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <figure><img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWt_SQWcgYmxSiOqf9yHAGs5a69X9gwNIsS_9B4DyOwA&s=10" alt="MD Anderson Medical Device Projects"><figcaption>MD Anderson Cancer Center</figcaption></figure>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>Medical Device Design</li><li>Circuit Design</li><li>KiCad</li><li>PCB Design</li><li>Data Acquisition</li><li>Embedded Systems</li><li>I2C</li><li>UART</li><li>Serial Communication</li><li>Electromechanical Prototyping</li><li>CAD (SolidWorks)</li><li>Bench Testing</li><li>Hardware Debugging</li><li>Rapid Prototyping</li><li>Interdisciplinary Collaboration</li><li>Clinical Needs Assessment</li><li>Testing & Validation</li><li>Regulatory Considerations</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#medical-devices">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

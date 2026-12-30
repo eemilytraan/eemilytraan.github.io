@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>Custom-Built Quadcopter & Flight Control System | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#quadcopter">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Planned project</small>
+                <h1>Custom-Built Quadcopter & Flight Control System</h1>
+                <p>This proposed quadcopter uses accelerometer and gyroscope readings to estimate its orientation. The planned flight controller will adjust the four motor speeds to stabilize roll, pitch, and yaw.</p>
+                <ul><li>Flight control</li><li>Electronics</li><li>Quadcopters</li></ul>
+            </div>
+            <div class="hero-media"><img src="../images/drone.png" alt="Custom-Built Quadcopter & Flight Control System"></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>I plan to build a quadcopter from individual components and write the flight controller firmware. My first goal is to keep the aircraft level as it responds to pilot input.</p>
+                    <p>I plan to use the project to study how a pilot command becomes a coordinated change across four motors. Holding a steady attitude will give me a baseline before I consider more complex maneuvers.</p>
+                    <h3>Project scope and current status</h3>
+                    <p>This is a planned build. The model in the gallery lays out a central electronics body with a motor at the end of each arm. The first milestone is to establish a consistent relationship between the physical airframe, the axes reported by the sensor, and the four output channels. Flight performance is still an open question.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>The proposed design pairs a LiPo battery with four brushless motors and electronic speed controllers. A microcontroller will read an inertial measurement unit and wireless commands from the transmitter.</p>
+                    <p>The firmware will separate the pilot’s requested attitude from the estimated attitude. Their difference will drive the controller. A mixing stage will distribute each correction across the four motor commands while preserving the requested collective thrust where possible.</p>
+                    <h3>Following a roll request</h3>
+                    <p>A roll request changes the desired angle around the front-to-back axis. The estimator supplies the current roll angle. Their difference gives the controller an error to correct. The mixer then has to turn that correction into a difference in thrust between the two sides of the frame.</p>
+                    <p>Pitch uses the same chain along the other horizontal axis. Yaw depends on the reaction torques of the spinning propellers, so the mapping also needs to account for the direction of rotation at each corner. I plan to keep the motor numbering and axis conventions together in one diagram.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <h3>Planned approach to sensor drift</h3>
+                    <p>The quadcopter is still in the design phase. A gyroscope can track a quick rotation, but a small bias accumulates as the controller integrates its readings. An accelerometer gives a useful reference at rest, yet a sudden sideways movement can look like a tilt.</p>
+                    <p>I plan to combine the two measurements and check the estimate against a repeatable sequence. I will hold the sensor still, rotate it through a known angle, and return it to its starting position. The error during the turn and the drift after returning to level will tell me which part of the estimate needs work.</p>
+                    <h3>Checking the direction of a correction</h3>
+                    <p>A reversed sensor axis could make the controller reinforce a tilt. I plan to document the axes and motor numbers on the same drawing, then replay one axis of motion at a time in software. For a recorded roll, I should see a left-right difference in the commanded outputs that would oppose the motion. These checks are planned, and I have no flight results yet.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>I plan to start with the sensor and transmitter interfaces, then combine accelerometer and gyroscope readings. PID control loops will translate errors in roll, pitch, and yaw into changes in individual motor speeds.</p>
+                    <p>My first software milestone will be a trace that shows raw measurements, estimated angles, and requested corrections together. I plan to check that a known change in orientation produces the expected sign on each axis before combining commands.</p>
+                    <h3>Planned verification sequence</h3>
+                    <p>I would begin with a stationary recording to establish how much the readings vary. Next I would rotate the sensor around one marked axis at a time and compare the sign of the estimated angle with the physical motion. I would then use recorded measurements as input to the controller so that different versions see the same disturbance.</p>
+                    <p>For the mixer, the first comparison would be a table of four commanded outputs. A collective command should move them together. An isolated roll request should produce a left-right difference. That check can be made in software before connecting the propulsion hardware.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>Once the firmware is running, I would compare estimated angles with known orientations on the bench before evaluating stabilization in flight.</p>
+                    <p>I would track drift at rest and the time it takes the estimate to settle after a change. Those measurements would help distinguish estimation errors from controller tuning problems.</p>
+                    <h3>Defining a useful benchmark</h3>
+                    <p>I would compare the estimated angle at the beginning and end of a repeated movement, record the largest error after returning to level, and measure the time until the estimate stabilizes. Keeping the same input recording would make each firmware revision directly comparable.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <figure><img loading="lazy" src="../images/drone.png" alt="Custom-Built Quadcopter & Flight Control System"><figcaption>Quadcopter design reference</figcaption></figure>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>Embedded Systems</li><li>C/C++</li><li>Microcontrollers</li><li>IMU Sensors</li><li>Sensor Fusion</li><li>PID Control</li><li>Feedback Control</li><li>BLDC Motor Control</li><li>ESCs</li><li>PWM/DShot</li><li>Power Electronics</li><li>LiPo Power Systems</li><li>Wireless Communication</li><li>Hardware Integration</li><li>System Testing & Debugging</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#quadcopter">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

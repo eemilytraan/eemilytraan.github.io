@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>Princeton Vietnamese Student Association Website | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#vsa">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Web development</small>
+                <h1>Princeton Vietnamese Student Association Website</h1>
+                <p>The Princeton Vietnamese Student Association website brings event listings, officer profiles, and student resources together in a responsive layout designed for phones and desktop screens.</p>
+                <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><a href="https://princetonvsa.vercel.app/" target="_blank" rel="noopener">Visit website ↗</a>
+            </div>
+            <div class="hero-media"><iframe title="Princeton Vietnamese Student Association Website" src="https://princetonvsa.vercel.app/"></iframe></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>I built a website for Princeton’s Vietnamese Student Association so students can find upcoming events, meet the officers, and explore resources in one place.</p>
+                    <p>I organized the site around the questions students bring to it. What does VSA do, when can I join an event, and whom can I contact? Those questions gave each area of the site a specific purpose.</p>
+                    <h3>Two visits to the same website</h3>
+                    <p>A student who has just heard about VSA may start by looking for the people behind the organization. Someone who already attends meetings may arrive between classes looking for an event. I wanted both visitors to recognize their next step from the page labels, without needing to know how the association divides responsibilities internally.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>The site groups information around events, leadership, and student resources. Shared navigation connects those sections, and responsive layouts adapt the content to desktop and phone screens.</p>
+                    <p>HTML carries the content and page structure. CSS controls the presentation as the available width changes. JavaScript handles interactive behavior. Keeping those responsibilities separate makes it easier to revise an event description without changing the surrounding layout.</p>
+                    <h3>How content determines the layout</h3>
+                    <p>An event is useful when a visitor can connect its name with when and where it happens. A leadership entry serves a different purpose. The visitor needs to connect a person with a role and a way to reach the organization. Treating these as separate groups keeps the meaning of each entry intact when the available width changes.</p>
+                    <p>The organization’s identity also has to carry across pages. Repeated navigation and a consistent visual hierarchy give visitors a way to recognize where they are while moving from a general introduction to a particular resource.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <p>A first-time visitor needs an introduction to the community. A returning member may just need the next event. The navigation had to support both visits without making students search through unrelated information.</p>
+                    <p>Small screens make this tradeoff especially visible. Long names, event titles, and contact links have to wrap without separating a label from the information it describes. The order of the content matters once side-by-side elements stack.</p>
+                    <h3>Designing for content that changes</h3>
+                    <p>An officer’s name can fit on one line in one year and wrap to two lines the next. An event title may include a collaborator’s name, a longer description, or Vietnamese text with diacritics. Those differences affect line height and the amount of space left for neighboring information. A layout that only works with the shortest examples is difficult for the next board to maintain.</p>
+                    <p>I organized the navigation around events, leadership, and resources. Returning members could go straight to events, while newcomers could find the officers and their roles without knowing how the board was organized.</p>
+                    <p>I kept related information together in the HTML and used responsive CSS to change how those groups fit across the screen. That preserved the reading order when entries stacked. The embedded preview and full website below show how the layout adapts to different widths.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>I organized the content, designed the interface, and built the front end with HTML, CSS, and JavaScript. I used consistent typography and navigation across screen sizes to keep the association’s identity recognizable.</p>
+                    <p>The live preview below provides a way to explore the site from the portfolio. The separate website link opens the full layout, where visitors can follow the same paths without the width constraint of the preview.</p>
+                    <h3>From organization to front-end code</h3>
+                    <p>I started by separating the information students return to frequently from material that explains VSA to someone new. That distinction informed the site structure and the labels students see as they move between areas. I then translated those groups into HTML and used CSS to control the spacing and visual order at different widths.</p>
+                    <p>The embedded site below is also a useful narrow view of the interface. Opening the full site gives the content more horizontal room. Comparing the two views makes it easier to see which elements remain together as lines wrap and how far a visitor has to scroll to reach an action.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>I would test how quickly new students can find an event and contact an officer on their phones, then revise the labels where people hesitate.</p>
+                    <p>I would also check those tasks using only a keyboard, paying attention to focus order and whether each link explains its destination when read on its own.</p>
+                    <h3>A handoff test for the next board</h3>
+                    <p>I would ask a new officer to replace one leadership entry and publish an event with a long title. After the update, I would repeat the mobile and keyboard tasks. Any step that requires changing layout code for an ordinary content update is a candidate for a simpler editing workflow.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <figure><iframe loading="lazy" title="Princeton Vietnamese Student Association Website" src="https://princetonvsa.vercel.app/"></iframe><figcaption>Live preview of Princeton VSA’s website</figcaption></figure>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive Web Design</li><li>UI/UX Design</li><li>Front-End Development</li><li>Content Organization</li><li>Web Accessibility</li><li>Cross-Browser Compatibility</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#vsa">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

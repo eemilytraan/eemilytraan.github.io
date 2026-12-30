@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>Atom-Inspired Acrylic Puzzle Keychain | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#acrylic-puzzle">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Fabrication</small>
+                <h1>Atom-Inspired Acrylic Puzzle Keychain</h1>
+                <p>Four interlocking pieces of laser-cut acrylic form an atom-shaped keychain. Each piece was modeled separately in SolidWorks using shared dimensions and tolerances so the joints would align during assembly.</p>
+                <ul><li>Laser cutting</li><li>Acrylic</li><li>Puzzle design</li></ul>
+            </div>
+            <div class="hero-media"><img src="../images/puzzle.png" alt="Atom-Inspired Acrylic Puzzle Keychain"></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>Four of us designed an atom-shaped keychain that comes apart into interlocking acrylic pieces. Each person modeled one piece, so the fit depended on a common set of dimensions.</p>
+                    <p>The puzzle had to work at two scales. Each joint had to seat correctly on its own, and the entire outline had to read as an atom once the four colors came together.</p>
+                    <h3>How the pieces read as one shape</h3>
+                    <p>The photo shows the puzzle on a cutting mat. The transparent colors make the edges of the individual pieces visible even where neighboring profiles meet. Around the center, each piece contributes part of the outline. The small openings near the outside edges add a second constraint because the finished object has to work as a keychain.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>We defined the outline of the atom and the points where neighboring pieces meet. Those shared edges let us work on separate SolidWorks models while preserving the geometry of the assembled keychain.</p>
+                    <p>We agreed on the overall dimensions before dividing the drawing. For my part, the important features were the edges shared with the neighboring pieces. A change to one of those edges also changed what the adjacent part needed to accept.</p>
+                    <h3>Three dimensions that connect the drawings</h3>
+                    <p>The position of a joint determines where two parts meet. Its width determines whether the mating feature can enter. Its depth determines where the pieces stop when seated. A correct width cannot compensate for a joint that ends too early. That distinction mattered because we were working in separate SolidWorks files.</p>
+                    <p>For my piece, the two neighboring edges were linked by the overall outline. Moving one edge to improve a local fit could change the position of the other edge relative to the center. The common dimensions gave us a way to discuss that change without exchanging an entire model.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <h3>Getting four separate models to fit</h3>
+                    <p>Each of us modeled one piece of the puzzle. A small change to the depth of my slot could leave the next piece sitting too far out, even if its tab slid in easily. By the time we added the fourth piece, those differences could keep the outline from closing.</p>
+                    <p>We agreed on the overall dimensions, mating geometry, and tolerances before dividing the SolidWorks work. I used those shared measurements to position the edges of my piece. That gave the people modeling the neighboring parts the same reference for where each joint should stop.</p>
+                    <h3>Checking the fit in acrylic</h3>
+                    <p>The laser removes material from both the tab and the opening, so matching outlines on screen can still leave a loose joint. We checked the fit by assembling all four laser-cut pieces. The pieces came together into the intended atom shape, and the different colors made it easy to follow each joint around the center. We did not quantify how the fit changes with repeated use.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>I modeled my piece in SolidWorks using our shared dimensions. We laser-cut the pieces from different colors of acrylic and assembled them into the finished keychain.</p>
+                    <p>The finished assembly gave us a direct check on the design handoff. We could see whether each profile seated against its neighbor and whether all four outlines closed into the intended shape.</p>
+                    <h3>Reading the assembled prototype</h3>
+                    <p>The colored acrylic makes three different checks visible. A gap along the full mating edge suggests a width difference. A gap at the end of a slot can indicate that the tab bottomed out early. A mismatch in the outer silhouette can remain even when the joint itself seats correctly. These are separate questions when judging the finished assembly.</p>
+                    <p>The center is where errors from several pieces meet. A pair of pieces can fit comfortably on its own and still place the next opening slightly out of alignment. Closing the entire shape is the final check on the shared drawing dimensions.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>I would cut a small set of sample joints with different clearances and compare their fit after repeated assembly.</p>
+                    <p>I would record which samples slide together easily, which hold their position when lifted, and which need excessive force. That would give the next set of drawings a measured starting clearance.</p>
+                    <h3>A more informative fit sample</h3>
+                    <p>I would label each test joint with its nominal clearance and keep the material thickness and orientation consistent. After selecting a fit, I would cut a complete set and check whether the final piece still seats without forcing the earlier joints apart.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <figure><img loading="lazy" src="../images/puzzle.png" alt="Atom-Inspired Acrylic Puzzle Keychain"><figcaption>Interlocking acrylic keychain</figcaption></figure>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>CAD (SolidWorks)</li><li>Laser Cutting</li><li>Acrylic Fabrication</li><li>Mechanical Design</li><li>Design for Manufacturing (DFM)</li><li>Dimensional Tolerancing</li><li>Design Integration</li><li>Technical Measurements</li><li>Collaborative Engineering Design</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#acrylic-puzzle">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>

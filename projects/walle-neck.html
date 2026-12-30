@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- heading of website -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- links style.css file -->
+     <link rel="stylesheet" href="../style.css" />
+    <!-- links google fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Tera:wght@400;700&display=swap" rel="stylesheet">
+
+
+    <!-- links flaticon -->
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+     <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css'>
+
+
+
+     <link rel="shortcut icon" href="https://images.vexels.com/media/users/3/294729/isolated/preview/c873a2bc381b57447a355d10d6fd1eee-self-esteem-flower-cute-icon.png" type="image/x-icon" />
+
+    <!-- title of tab -->
+    <title>WALL-E Neck Prototype | Emily Tran</title>
+    <link rel="stylesheet" href="../projects.css">
+</head>
+
+<!-- body of website -->
+ <!-- visible stuff -->
+<body class="case-page">
+    <div class="navbar__top">
+        <span class="highlight-grey"> Princeton University 2028 </span>
+    </div>
+
+
+    <!-- navbar container -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <!-- creates logo on the right-->
+            <a href="/" id="navbar__logo">
+                Emily Tran </a>
+
+            <!-- .class#id-->
+            <!-- for mobile design -->
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- ul for hamburger drop down -->
+            <ul class="navbar__menu">
+                <!-- past projects -->
+                 <li class="navbar__item">
+                        <a href="/past.html" class="navbar__links"> Past Works </a> </li>
+
+                <!-- second menu item -->
+                 <li class="navbar__item">
+                    <a href="/current.html" class="navbar__links"> Current Works </a> </li>
+
+                <!-- third menu item -->
+                <li class="navbar__item">
+                    <a href="/princeton.html" class="navbar__links"> Princeton Activities </a> </li>
+
+                <!-- fourth menu item -->
+                <li class="navbar__item">
+                    <a href="/projects.html" class="navbar__links"> Projects </a> </li>
+
+                <!-- button -->
+                 <li class="navbar__btn">
+                    <a href="/about.html" class="button"> <i class="fi fi-rr-user"></i> </a> </li>
+             </ul>
+
+        </div>
+    </nav>
+
+    <main class="case">
+        <a href="../projects.html#walle-neck">← All projects</a>
+        <header>
+            <div class="description">
+                <small>Mechanical design</small>
+                <h1>WALL-E Neck Prototype</h1>
+                <p>Two independently driven joints allow WALL-E to lean forward or backward and tilt its head. A compact gear train transfers motion from each motor to its respective joint.</p>
+                <ul><li>Prototyping</li><li>Fabrication</li><li>Mechanisms</li></ul>
+            </div>
+            <div class="hero-media"><video controls muted playsinline preload="metadata" aria-label="WALL-E Neck Prototype" src="../images/walle.mp4#t=0.01"></video></div>
+        </header>
+        <div class="case-layout">
+            <article>
+                <section id="overview">
+                    <h2><span>01</span>Overview</h2>
+                    <p>Our three-person mechanical team built a working WALL-E robot. We prototyped the neck to see whether we could move the head forward and backward while independently adjusting its tilt.</p>
+                    <p>The distinction matters when the robot leans forward. If the head is rigidly attached to the neck, it points down as the neck moves. A second joint lets the head keep looking ahead or deliberately follow the lower linkage.</p>
+                    <h3>Two ways to move the same head</h3>
+                    <p>A nod changes the head angle while the base stays still. Leaning forward changes the location of the upper pivot as well. Those motions can look similar from the front, but the side view reveals the difference. The long link sweeps through an arc during a lean, carrying the entire head assembly with it.</p>
+                </section>
+                <section id="architecture">
+                    <h2><span>02</span>Architecture</h2>
+                    <p>The lower motor pivots the main neck linkage. The upper motor changes the angle of the head relative to that linkage. Each motor transfers torque through gears and shafts supported by brackets.</p>
+                    <p>The CAD sequence below shows the relationship between the upper mounting plate, the drive gears, and the long link that connects the joints. The final outer shell covers much of the transmission, so the earlier open models are the clearest views of how the mechanism fits together.</p>
+                    <h3>Reading the mechanism from the base up</h3>
+                    <p>The model starts with a mounting plate and two upright supports around the lower pivot. A long member connects this pivot to the upper gear assembly. At the top, a second mounting plate provides the interface to the head. The exposed versions in the gallery make it possible to follow that load path through the shafts and brackets.</p>
+                    <p>The head’s angle relative to the floor depends on both joints. For example, if the lower link rotates forward by ten degrees, an equal rotation in the opposite direction at the upper joint would keep the head approximately level. That example describes the geometry of the mechanism. The prototype used direct motor commands.</p>
+                </section>
+                <section id="challenges">
+                    <h2><span>03</span>Challenges</h2>
+                    <p>Both motors had to fit inside the neck while leaving room for the linkage to swing. Each joint also needed to reverse direction without changing the mechanical assembly.</p>
+                    <p>The two axes move different loads. The lower joint carries the link and everything above it, while the upper joint moves the head relative to the link. Clearance around the gear train matters throughout the swing, especially near the ends of travel.</p>
+                    <h3>Why the horizontal reach matters</h3>
+                    <p>The head’s weight creates a moment about the base. As the link leans forward, the horizontal distance between the lower pivot and the head’s center of mass increases. The same motor therefore has a different load to overcome at different points in the swing. The covers also occupy space that looks empty in the open assembly.</p>
+                    <p>We divided the motion between two independently driven joints. The lower motor swings the linkage forward, while the upper motor adjusts the angle of the head relative to the link. We modeled the shafts, brackets, and gears together in CAD to fit the drive train inside the neck.</p>
+                    <p>After assembly, we used an H-bridge to reverse the voltage across each DC motor. That let us drive both joints in either direction without rearranging the gears. The prototype demonstrated bidirectional movement. Measuring the usable travel under load remains a separate test.</p>
+                </section>
+                <section id="implementation">
+                    <h2><span>04</span>Implementation</h2>
+                    <p>We modeled the gears, shafts, and brackets in CAD, then fabricated and assembled the mechanism. We wired an H-bridge to reverse the voltage across each DC motor and tested motion in both directions.</p>
+                    <p>The first assembly exposed the upper gear train and mounting plate. The second model shows the supporting structure around both pivots. Comparing those views with the later linkage and shell makes it possible to trace the shaft locations even after the gears disappear from view.</p>
+                    <h3>Comparing the CAD revisions with the video</h3>
+                    <p>The first model is the clearest view of the upper plate and meshing gears. The next exposes the relationship between the long supports and the base. In the later assembly, the exterior follows the outline of the linkage and leaves the ends of the pivots visible. I included the four views because the finished shell hides the relationship between the drive train and the mounting points.</p>
+                    <p>On the physical prototype, reversing the H-bridge changed the direction of the motor. Watching the joint move through a reversal provided a direct way to check that the commanded direction, gear rotation, and visible movement agreed.</p>
+                </section>
+                <section id="future">
+                    <h2><span>05</span>Future</h2>
+                    <p>I would measure the range of each joint under the weight of the head and add travel limits before programming coordinated movements.</p>
+                    <p>I would also compare commanded reversals with the first visible movement of the head. A delay at each reversal would help quantify play in the transmission.</p>
+                    <h3>Distinguishing backlash from flex</h3>
+                    <p>I would record a side view with marks on the motor shaft, output gear, and head plate. If the input turns before the output moves, the gap is in the transmission. If the output moves while the plate lags under load, I would inspect the linkage and its mounting points.</p>
+                </section>
+                <section id="media">
+                    <h2><span>06</span>Media</h2>
+                    <div class="gallery" aria-label="Project media">
+                        <figure><video controls muted playsinline preload="none" aria-label="WALL-E Neck Prototype" src="../images/walle.mp4#t=0.01"></video><figcaption>Two-axis neck prototype in motion</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/neck-1.webp" alt="First assembly with exposed gears"><figcaption>First assembly with exposed gears</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/neck-2.webp" alt="Second linkage revision"><figcaption>Second linkage revision</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/neck-3.webp" alt="Updated lower linkage"><figcaption>Updated lower linkage</figcaption></figure>
+                        <figure><img loading="lazy" src="../images/media/neck-0.webp" alt="Exterior shell assembly"><figcaption>Exterior shell assembly</figcaption></figure>
+                    </div>
+                </section>
+            </article>
+            <aside>
+                <nav aria-label="On this page">
+                    <h2>On this page</h2>
+                    <a href="#overview" aria-current="location"><span>01</span>Overview</a>
+                    <a href="#architecture"><span>02</span>Architecture</a>
+                    <a href="#challenges"><span>03</span>Challenges</a>
+                    <a href="#implementation"><span>04</span>Implementation</a>
+                    <a href="#future"><span>05</span>Future</a>
+                    <a href="#media"><span>06</span>Media</a>
+                </nav>
+                <div class="skills">
+                    <h2>Skills</h2>
+                    <ul><li>CAD (Onshape)</li><li>DC Motors</li><li>H-Bridge Motor Drivers</li><li>Gear Trains</li><li>Mechanical Design</li><li>Motor Control</li><li>Electromechanical Systems</li><li>Rapid Prototyping</li><li>Fabrication</li><li>Hardware Debugging</li></ul>
+                </div>
+            </aside>
+        </div>
+        <a href="../projects.html#walle-neck">← All projects</a>
+    </main>
+
+    <footer class="footer__container">
+
+
+        <!-- Footer Link Columns -->
+        <div class="footer__links">
+
+
+            <!-- ECE -->
+            <div class="footer__link--items">
+
+                <h2>ECE</h2>
+
+                <a href="https://ece.princeton.edu/academics/undergraduate/curriculum">
+                    Concentrations
+                </a>
+
+                <a href="https://ece.princeton.edu/academics/courses/current-offerings">
+                    Coursework
+                </a>
+
+                <a href="https://ece.princeton.edu/research">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- COS -->
+            <div class="footer__link--items">
+
+                <h2>COS</h2>
+
+                <a href="https://www.cs.princeton.edu/ugrad/minor-computer-science">
+                    Requirements
+                </a>
+
+                <a href="https://www.cs.princeton.edu/courses/schedule">
+                    Courses
+                </a>
+
+                <a href="https://www.cs.princeton.edu/research/areas">
+                    Research
+                </a>
+
+            </div>
+
+
+            <!-- BioE -->
+            <div class="footer__link--items">
+
+                <h2>BioE</h2>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor">
+                    Requirements
+                </a>
+
+                <a href="https://bioengineering.princeton.edu/undergraduate/bioengineering-minor/courses">
+                    Courses
+                </a>
+
+            </div>
+
+
+            <!-- COGS -->
+            <div class="footer__link--items">
+
+                <h2>COGS</h2>
+
+                <a href="https://ua.princeton.edu/fields-study/minors/cognitive-science">
+                    Pre-Requisites
+                </a>
+
+                <a href="https://cogsci.princeton.edu/certificate">
+                    Requirements
+                </a>
+
+            </div>
+
+
+            <!-- Socials -->
+            <div class="footer__link--items">
+
+                <h2>Socials</h2>
+
+                <a href="https://github.com/eemilytraan">
+                    Github
+                </a>
+
+                <a href="https://www.instagram.com/eemilytraan/">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/emily-tran-9571b1279/">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+        </div>
+        <!-- END footer__links -->
+
+
+        <!-- =========================
+             FOOTER BOTTOM
+             ========================= -->
+
+        <section class="social__media">
+
+            <div class="social__media--wrap">
+
+
+                <!-- footer logo -->
+                <div class="social__logo">
+
+                    <h2>
+                        EMILY TRAN
+                    </h2>
+
+                </div>
+
+
+                <!-- copyright -->
+                <p class="website__rights">
+                    Copyright © Emily Tran 2026. All rights reserved.
+                </p>
+
+
+                <!-- social icons -->
+                <div class="social__icons">
+
+
+                    <!-- github -->
+                    <a
+                        class="social__icon--link"
+                        href="https://github.com/eemilytraan"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Github"
+                    >
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+
+
+                    <!-- instagram -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.instagram.com/eemilytraan/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                    >
+                        <i class="fi fi-brands-instagram"></i>
+                    </a>
+
+
+                    <!-- linkedin -->
+                    <a
+                        class="social__icon--link"
+                        href="https://www.linkedin.com/in/emily-tran-9571b1279/"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+
+
+                </div>
+                <!-- END social__icons -->
+
+
+            </div>
+            <!-- END social__media--wrap -->
+
+        </section>
+
+
+    </footer>
+    <!-- END FOOTER -->
+
+
+    <!-- javascript -->
+    <script src="../app.js"></script>
+    <script src="../project-nav.js"></script>
+
+</body>
+
+</html>
